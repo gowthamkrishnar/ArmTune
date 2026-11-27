@@ -1,0 +1,23 @@
+name: reverse_digits
+category: loops
+description: "Decimal digits reversed (1200 -> 21)."
+returns: uint64
+args:
+  - name: n
+    type: uint32
+    range: [0, 4294967295]
+tests:
+  - args: {n: 0}
+    expected: 0
+  - args: {n: 5}
+    expected: 5
+  - args: {n: 12}
+    expected: 21
+  - args: {n: 1200}
+    expected: 21
+  - args: {n: 12345}
+    expected: 54321
+  - args: {n: 4294967295}
+    expected: 5927694924
+  - args: {n: 1000000000}
+    expected: 1

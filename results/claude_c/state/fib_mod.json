@@ -1,0 +1,48 @@
+{
+ "run_id": 15,
+ "round": 5,
+ "best_round": 4,
+ "best_speedup": 8455.541839386646,
+ "best_asm": "#include <stdint.h>\n\n/* Constant time with two small tables, using the addition formula\n     F(x + y) = F(x) * F(y + 1) + F(x - 1) * F(y),   F(-1) = 1,\n   which holds mod 2^32 as well (unsigned arithmetic wraps).\n   Split n = 512*h + l with l < 512 and h <= 10^5 / 512 = 195:\n     F(n) = F(512h) * F(l + 1) + F(512h - 1) * F(l).\n   Tables (built on the first call): HI0[h] = F(512h), HIM[h] = F(512h - 1),\n   LO[l] = F(l) for l <= 512. */\n#define S 9\n#define L (1u << S)\n#define H (100000u >> S)                     /* 195 */\nstatic uint32_t HI0[H + 1], HIM[H + 1], LO[L + 1];\nstatic int ready;\n\nstatic void init(void) {\n    uint32_t prev = 1, cur = 0;              /* F(-1), F(0) */\n    for (uint32_t i = 0; i <= H * L; i++) {\n        if (i <= L)\n            LO[i] = cur;\n        if ((i & (L - 1)) == 0) {\n            HI0[i >> S] = cur;\n            HIM[i >> S] = prev;\n        }\n        uint32_t next = prev + cur;\n        prev = cur;\n        cur = next;\n    }\n    ready = 1;\n}\n\nuint32_t fib_mod(uint32_t n) {\n    if (__builtin_expect(!ready, 0))\n        init();\n    uint32_t h = n >> S, l = n & (L - 1);\n    return HI0[h] * LO[l + 1] + HIM[h] * LO[l];\n}\n",
+ "no_gain": 1,
+ "done": true,
+ "hashes": {
+  "1": "2ab433b49ac695911b820dbc88d98e58dedf1d63ef584a26f87e34c24a48bc98",
+  "2": "f8b9b72fe9a95cd0a3526e3fab86be4e70dab1ecea63ca8851833c5c3c8edfc8",
+  "3": "3e02189a59d5a7b6e5c93a740257dc8c273542a083c002cb26edc93a5ba63cdb",
+  "4": "60385db44b8dbd150b5a87f7d44161cc7d294fdfce22f5e3a6ad71addf479eec",
+  "5": "60385db44b8dbd150b5a87f7d44161cc7d294fdfce22f5e3a6ad71addf479eec"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 846.3409792514628
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1178.9722604139588
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2568.1058961759504
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 8455.541839386646
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 8249.53083143129
+  }
+ ]
+}

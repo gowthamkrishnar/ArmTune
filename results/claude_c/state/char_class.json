@@ -1,0 +1,48 @@
+{
+ "run_id": 9,
+ "round": 5,
+ "best_round": 3,
+ "best_speedup": 2.7797991011341603,
+ "best_asm": "#include <stdint.h>\n\n/* One table lookup for 0..127 (all classified characters are ASCII). Out-of-range values\n   are redirected to entry 0 (class 0) with a select, so there is no branch to mispredict. */\nstatic const uint8_t cls[128] = {\n    ['0' ... '9'] = 1,\n    ['A' ... 'Z'] = 2,\n    ['a' ... 'z'] = 3,\n    [' '] = 4, ['\\t'] = 4, ['\\n'] = 4, ['\\r'] = 4,\n};\n\nint32_t char_class(int32_t c) {\n    uint32_t u = (uint32_t)c;\n    uint32_t idx = u < 128 ? u : 0;\n    return cls[idx];\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "eaee067e15f17b928d4888a74c9f9516b323075ed4fe72c1195ecf3acb24c61a",
+  "2": "d585258aea1550da59b5162713397254e2cc0dbad015a5ae003eb1b2d3d5c8a8",
+  "3": "d585258aea1550da59b5162713397254e2cc0dbad015a5ae003eb1b2d3d5c8a8",
+  "4": "d585258aea1550da59b5162713397254e2cc0dbad015a5ae003eb1b2d3d5c8a8",
+  "5": "d585258aea1550da59b5162713397254e2cc0dbad015a5ae003eb1b2d3d5c8a8"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.754194500818238
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.627666814126402
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.7797991011341603
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.830586035602983
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.7510217381114743
+  }
+ ]
+}

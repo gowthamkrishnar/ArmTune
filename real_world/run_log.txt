@@ -1,0 +1,77 @@
+=== set 1: fmix32 fmix64 XXH32_round XXH32_avalanche XXH64_avalanche  (15:35)
+--- fmix32  try 1  (15:35)
+optimising fmix32 (murmur3.c:6)
+  round 1: passed, 1.00x (proved)
+  round 2: passed, 1.00x (tested-only)
+  round 3: passed, 1.00x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- fmix64  try 1  (15:39)
+optimising fmix64 (murmur3.c:15)
+  round 1: passed, 1.00x (tested-only)
+  round 2: passed, 1.01x (tested-only)
+  round 3: passed, 1.00x (tested-only)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- XXH32_round  try 1  (15:43)
+optimising XXH32_round (xxhash.c:12)
+  round 1: passed, 1.00x (proved)
+  round 2: passed, 1.00x (tested-only)
+  round 3: passed, 1.00x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- XXH32_avalanche  try 1  (15:46)
+optimising XXH32_avalanche (xxhash.c:19)
+  round 1: passed, 1.00x (proved)
+  round 2: passed, 1.00x (tested-only)
+  round 3: passed, 1.00x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- XXH64_avalanche  try 1  (15:50)
+optimising XXH64_avalanche (xxhash.c:28)
+  round 1: passed, 0.98x (proved)
+  round 2: passed, 1.00x (tested-only)
+  round 3: passed, 1.00x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+=== set break 300s
+=== set 2: generic_fls generic___ffs __sw_hweight32  (15:56)
+--- generic_fls  try 1  (15:56)
+optimising generic_fls (linux_bits.c:6)
+  round 1: passed, 1.75x (proved)
+  round 2: passed, 1.78x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+| `generic_fls` | linux_bits.c:6 | error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more
+--- API error, waiting 180s
+--- generic_fls  try 2  (16:01)
+optimising generic_fls (linux_bits.c:6)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+| `generic_fls` | linux_bits.c:6 | error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more
+--- cooling 120s

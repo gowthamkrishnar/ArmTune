@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ArmTune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <p class="mark">ArmTune <small>verified ARM64 assembly</small></p>
+    <span class="mast-meta" id="updated">Loading results…</span>
+    <form method="post" action="/logout"><button class="linkish" type="submit">Sign out</button></form>
+  </div>
+</header>
+
+<div class="frame">
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#overview"><span>A1</span>Overview</a></li>
+      <li><a href="#functions"><span>A2</span>Function map</a></li>
+      <li><a href="#runs"><span>A3</span>Agent runs</a></li>
+      <li><a href="#checker"><span>A4</span>Proof checker</a></li>
+    </ol>
+    <p class="toc-foot">Results come from the Mac that ran them. Proofs in A4 run here, live.</p>
+  </nav>
+
+  <main>
+    <!-- A1 -->
+    <section class="sect" id="overview" aria-labelledby="h-overview">
+      <div class="sect-head">
+        <span class="code">A1</span>
+        <h2 id="h-overview">An LLM writes the assembly. Nothing counts until it is proved.</h2>
+        <p class="lede">ArmTune asks a model for ARM64 assembly that beats <code>clang -O3</code> on small C
+          functions, then checks every answer: it must assemble, pass the tests, match the C on
+          10,000 random inputs, and be proved equal by Z3 before its speed is believed.</p>
+      </div>
+
+      <div class="headline">
+        <div class="panel panel-pad result">
+          <span class="label">Best verified result</span>
+          <div class="result-fig num" id="best-fig">–</div>
+          <p id="best-text">No verified result yet.</p>
+          <div class="measure" id="best-measure" hidden>
+            <div class="measure-track"><div class="measure-fill" id="best-fill"></div><div class="measure-tick" id="best-tick" title="clang -O3"></div></div>
+            <div class="measure-scale"><span id="best-tick-label">↑ clang -O3 = 1×</span><span></span><span id="best-max"></span></div>
+          </div>
+        </div>
+        <div class="panel panel-pad">
+          <span class="label">Benchmark at a glance</span>
+          <dl class="spec" id="spec"></dl>
+        </div>
+      </div>
+
+      <div>
+        <span class="label">How an answer is checked</span>
+        <div class="pipeline" style="margin-top: 8px">
+          <div class="stage"><span class="code">1</span><b>Assemble</b><p>clang builds it into a library. No system calls, no imported symbols.</p></div>
+          <div class="stage"><span class="code">2</span><b>Fixed tests</b><p>5–10 hand-checked cases from the function's spec.</p></div>
+          <div class="stage"><span class="code">3</span><b>Fuzzing</b><p>10,000 inputs, edge values first, run in a child process.</p></div>
+          <div class="stage proof"><span class="code">4</span><b>Z3 proof</b><p>Equal for every input in range, ABI rules kept.</p></div>
+          <div class="stage"><span class="code">5</span><b>Timing</b><p>Round-robin against clang -O3, median of three processes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="sect" id="functions" aria-labelledby="h-functions" hidden>
+      <div class="sect-head">
+        <span class="code">A2</span>
+        <h2 id="h-functions">Function map</h2>
+        <p class="lede">The 40 benchmark functions, by category. The colour is Z3's verdict on clang's own
+          -O3 output against the original C, which is also how the prover itself is tested. Pick a
+          function to read its C and clang's assembly.</p>
+      </div>
+      <ul class="legend">
+        <li><span class="sw ok"></span>Proved for every input</li>
+        <li><span class="sw unk"></span>Not proved (no answer either way)</li>
+        <li><span class="sw bad"></span>Proof failed</li>
+      </ul>
+      <div class="die" id="die" role="group" aria-label="Benchmark functions"></div>
+      <div class="panel panel-pad detail" id="fn-detail" hidden></div>
+
+      <details>
+        <summary class="label" style="cursor: pointer">All functions as a table</summary>
+        <div class="tools" style="margin: 12px 0">
+          <input class="field" id="fn-search" type="search" placeholder="Search name, category, note" aria-label="Search functions">
+        </div>
+        <div class="tablewrap">
+          <table id="fn-table">
+            <thead><tr>
+              <th aria-sort="none"><button data-k="function">Function</button></th>
+              <th aria-sort="none"><button data-k="category">Category</button></th>
+              <th aria-sort="none"><button data-k="O2">-O2</button></th>
+              <th aria-sort="none"><button data-k="O3">-O3</button></th>
+              <th class="r" aria-sort="none"><button data-k="O3 seconds">Time</button></th>
+              <th>Why not proved</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- A3 -->
+    <section class="sect" id="runs" aria-labelledby="h-runs" hidden>
+      <div class="sect-head">
+        <span class="code">A3</span>
+        <h2 id="h-runs">Agent runs</h2>
+        <p class="lede">Every run, round by round: what the model wrote, what the checks said, and what was sent
+          back to it. Speedups are against clang -O3, timed in the same process.</p>
+      </div>
+      <div class="runs">
+        <ul class="runlist" id="runlist" aria-label="Runs"></ul>
+        <div class="panel panel-pad detail" id="run-detail"><p class="empty">Pick a run.</p></div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="sect" id="checker" aria-labelledby="h-checker" hidden>
+      <div class="sect-head">
+        <span class="code">A4</span>
+        <h2 id="h-checker">Proof checker</h2>
+        <p class="lede">Paste assembly for a benchmark function and Z3 tries to prove it equal to the C for every
+          input in range. This is step 4 on its own; assembling, tests, fuzzing and timing run on the Mac.</p>
+      </div>
+      <div class="checker">
+        <div class="editor">
+          <div class="tools">
+            <label class="label" for="ck-fn">Function</label>
+            <select class="field" id="ck-fn"></select>
+          </div>
+          <div class="examples" id="examples" aria-label="Examples"></div>
+          <textarea id="ck-asm" spellcheck="false" aria-label="Assembly" placeholder="	.globl	_popcount
+_popcount:
+	...
+	ret"></textarea>
+          <button class="go" id="ck-go" type="button">Prove it</button>
+          <p class="limits">One proof at a time, up to 30 seconds and 20 KB. Functions with array arguments
+            are not offered: the prover does not model memory beyond the stack yet.</p>
+        </div>
+        <div id="ck-out" aria-live="polite">
+          <div class="verdict"><p class="empty">The verdict appears here: proved, not correct (with the input
+            that shows it), or no answer either way.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

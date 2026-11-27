@@ -1,0 +1,5 @@
+{"function": "sum_digits", "verdict": "tested-only", "clang_ns": 3.115336, "c_rewrite_ns": 0.927289, "asm_ns": 1.029968, "c_speedup": 3.359617120444651, "asm_speedup": 3.024692029266929, "asm_over_c": 0.9003085532754416}
+{"function": "fib_mod", "verdict": "tested-only", "clang_ns": 8044.881185, "c_rewrite_ns": 10.59405, "asm_ns": 7.968903, "c_speedup": 759.3773094331252, "asm_speedup": 1009.5343342741153, "asm_over_c": 1.3294238868260788}
+{"function": "reverse_digits", "verdict": "tested-only", "clang_ns": 4.228592, "c_rewrite_ns": 2.185822, "asm_ns": 1.991908, "c_speedup": 1.9345545977668812, "asm_speedup": 2.122885193492872, "asm_over_c": 1.0973508816672255}
+{"function": "isqrt", "verdict": "tested-only", "clang_ns": 7.429759, "c_rewrite_ns": 0.857512, "asm_ns": 0.857512, "c_speedup": 8.664320732537853, "asm_speedup": 8.664320732537853, "asm_over_c": 1.0}
+{"function": "argmax", "verdict": "tested-only", "clang_ns": 21.118164, "c_rewrite_ns": 7.799784, "asm_ns": 5.535126, "c_speedup": 2.707531900883409, "asm_speedup": 3.815299597515937, "asm_over_c": 1.4091429896988794}

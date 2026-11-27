@@ -1,0 +1,11 @@
+# A small sample of experiment 1 (feedback): 2 functions, Gemini Flash, at most 12 LLM calls.
+#   .venv/bin/python experiments/run_all.py --plan configs/experiments_sample.yaml
+functions: [popcount, clamp]
+repeats: 1
+model: gemini-3.8-flash
+
+experiments:
+  feedback:
+    arms:
+      single_shot: {max_rounds: 1}
+      loop: {max_rounds: 5}

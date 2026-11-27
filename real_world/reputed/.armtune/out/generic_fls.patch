@@ -1,0 +1,18 @@
+--- a/linux_bits.c
++++ b/linux_bits.c
+@@ -3,6 +3,7 @@
+ #include <stdint.h>
+ 
+ /* Find last (most significant) set bit, 1-based; 0 for x == 0. */
++#if !(defined(__APPLE__) && defined(__aarch64__) && defined(ARMTUNE_ASM))  /* armtune: generic_fls is in .armtune/out/generic_fls.s */
+ int generic_fls(unsigned int x) {
+     int r = 32;
+ 
+@@ -15,6 +16,7 @@
+     if (!(x & 0x80000000u)) { x <<= 1;  r -= 1;  }
+     return r;
+ }
++#endif
+ 
+ /* Find first set bit, 0-based (64-bit word; result is meaningless for 0). */
+ unsigned long generic___ffs(unsigned long word) {

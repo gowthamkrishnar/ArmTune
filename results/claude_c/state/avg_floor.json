@@ -1,0 +1,34 @@
+{
+ "run_id": 6,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.0012718897695534,
+ "best_asm": "#include <stdint.h>\n\n/* An arithmetic right shift is a floor division by 2 (clang shifts signed values\n   arithmetically), and the 64-bit sum cannot overflow. */\nint32_t avg_floor(int32_t a, int32_t b) {\n    return (int32_t)(((int64_t)a + (int64_t)b) >> 1);\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "9507891d1ebd050eb08df9099414a7a150c2eccc2fa9e0b09affffcc37c744f9",
+  "2": "9507891d1ebd050eb08df9099414a7a150c2eccc2fa9e0b09affffcc37c744f9",
+  "3": "9507891d1ebd050eb08df9099414a7a150c2eccc2fa9e0b09affffcc37c744f9"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0012718897695534
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0011649853910298
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.001271755822882
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "run_id": 38,
+ "round": 5,
+ "best_round": 3,
+ "best_speedup": 1.7432012339505734,
+ "best_asm": "#include <stdint.h>\n\n/* Branchless. All the validity tests are independent compares combined with bitwise &\n   (no short-circuit branches to mispredict on random sides). The type comes from the\n   number of equal pairs e = (a==b) + (b==c) + (a==c), which is 0, 1 or 3:\n   e = 0 -> 3 (scalene), 1 -> 2 (isosceles), 3 -> 1 (equilateral); a 4-bit-per-entry\n   constant 0x1023 maps e to the type. Sums are done in 64 bits (no overflow). */\nint32_t triangle_type(int32_t a, int32_t b, int32_t c) {\n    int64_t A = a, B = b, C = c;\n    int valid = (a > 0) & (b > 0) & (c > 0) & (A + B > C) & (A + C > B) & (B + C > A);\n    uint32_t e = (uint32_t)(a == b) + (uint32_t)(b == c) + (uint32_t)(a == c);\n    int32_t type = (int32_t)((0x1023u >> (4 * e)) & 15u);\n    return valid ? type : 0;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "6e4ae544f6001259892cb7288ae79f9b53f92e37471d869555fbcc8bdd1fee6f",
+  "2": "614615d49f97945ffdc7b8a6f9cee8c47c98b71fc1553b2f16e9a59ec8255123",
+  "3": "6e4ae544f6001259892cb7288ae79f9b53f92e37471d869555fbcc8bdd1fee6f",
+  "4": "6e4ae544f6001259892cb7288ae79f9b53f92e37471d869555fbcc8bdd1fee6f",
+  "5": "6e4ae544f6001259892cb7288ae79f9b53f92e37471d869555fbcc8bdd1fee6f"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.7037786213121155
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.4824247071115577
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.7432012339505734
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.7394589788598729
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.6790224513164584
+  }
+ ]
+}

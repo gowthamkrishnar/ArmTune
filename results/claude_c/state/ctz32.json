@@ -1,0 +1,34 @@
+{
+ "run_id": 13,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 2.7529657808867753,
+ "best_asm": "#include <stdint.h>\n\n/* rbit + clz; ARM64 clz gives 32 for 0, so clang folds the zero check away. */\nint32_t ctz32(uint32_t x) {\n    return x ? __builtin_ctz(x) : 32;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "75eb179eb4e18c08d21cca57aa7b74a440f0cedf8927d1bbf4a9aa1caff4921e",
+  "2": "75eb179eb4e18c08d21cca57aa7b74a440f0cedf8927d1bbf4a9aa1caff4921e",
+  "3": "75eb179eb4e18c08d21cca57aa7b74a440f0cedf8927d1bbf4a9aa1caff4921e"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 2.7529657808867753
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 2.7549537155532806
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 2.7496043254198415
+  }
+ ]
+}

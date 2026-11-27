@@ -1,0 +1,21 @@
+name: sum_digits
+category: loops
+description: "Sum of decimal digits."
+returns: uint32
+args:
+  - name: n
+    type: uint32
+    range: [0, 4294967295]
+tests:
+  - args: {n: 0}
+    expected: 0
+  - args: {n: 7}
+    expected: 7
+  - args: {n: 10}
+    expected: 1
+  - args: {n: 12345}
+    expected: 15
+  - args: {n: 99999}
+    expected: 45
+  - args: {n: 4294967295}
+    expected: 57

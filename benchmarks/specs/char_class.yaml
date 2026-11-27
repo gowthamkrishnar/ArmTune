@@ -1,0 +1,27 @@
+name: char_class
+category: branches
+description: "Character class of c: 1 digit, 2 upper, 3 lower, 4 whitespace, 0 other."
+returns: int32
+args:
+  - name: c
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {c: 48}
+    expected: 1
+  - args: {c: 57}
+    expected: 1
+  - args: {c: 65}
+    expected: 2
+  - args: {c: 122}
+    expected: 3
+  - args: {c: 32}
+    expected: 4
+  - args: {c: 9}
+    expected: 4
+  - args: {c: 64}
+    expected: 0
+  - args: {c: -1}
+    expected: 0
+  - args: {c: 300}
+    expected: 0

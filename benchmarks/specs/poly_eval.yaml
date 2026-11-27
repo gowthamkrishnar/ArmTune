@@ -1,0 +1,23 @@
+name: poly_eval
+category: arithmetic
+description: "3x^2 - 5x + 7 for |x| <= 10^6."
+returns: int64
+args:
+  - name: x
+    type: int32
+    range: [-1000000, 1000000]
+tests:
+  - args: {x: 0}
+    expected: 7
+  - args: {x: 1}
+    expected: 5
+  - args: {x: -1}
+    expected: 15
+  - args: {x: 10}
+    expected: 257
+  - args: {x: -10}
+    expected: 357
+  - args: {x: 1000000}
+    expected: 2999995000007
+  - args: {x: -1000000}
+    expected: 3000005000007

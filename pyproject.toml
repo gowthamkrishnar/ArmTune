@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "armtune"
+version = "0.1.0"
+description = "LLM agent that writes verified ARM64 assembly faster than clang -O3"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.3",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "z3-solver>=4.13",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=3.0"]
+gemini = ["google-genai>=2.0"]
+dev = ["pytest>=8.0"]
+demo = ["streamlit>=1.30"]
+web = ["fastapi>=0.115", "uvicorn>=0.32", "python-multipart>=0.0.20", "httpx>=0.27"]
+
+[project.scripts]
+armtune = "armtune.cli:main"
+
+[tool.setuptools]
+packages = ["armtune", "armtune.verify"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,34 @@
+{
+ "run_id": 35,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 2.305108390079,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_reverse_digits\n\t.p2align\t2\n_reverse_digits:\n\tmov\tw8, w0\n\tadr\tx9, Ltab\n\tclz\tw6, w0\n\tmov\tw7, #32\n\tsub\tw6, w7, w6\n\tmov\tw7, #1233\n\tmul\tw6, w6, w7\n\tlsr\tw6, w6, #12\n\tadr\tx7, Lpow32\n\tldr\tw7, [x7, x6, lsl #2]\n\tcmp\tw8, w7\n\tcinc\tx6, x6, hs\n\tadr\tx7, Ldiv\n\tldr\tx7, [x7, x6, lsl #3]\n\tldp\tx10, x11, [x9]\n\tldp\tx12, x13, [x9, #16]\n\tldp\tx14, x15, [x9, #32]\n\tldp\tx16, x17, [x9, #48]\n\tldr\tx1, [x9, #64]\n\tldp\tx2, x3, [x9, #72]\n\tldp\tx4, x5, [x9, #88]\n\tumulh\tx10, x8, x10\n\tumulh\tx11, x8, x11\n\tumulh\tx12, x8, x12\n\tumulh\tx13, x8, x13\n\tumulh\tx14, x8, x14\n\tumulh\tx15, x8, x15\n\tumulh\tx16, x8, x16\n\tumulh\tx17, x8, x17\n\tumulh\tx1, x8, x1\n\tmul\tx2, x10, x2\n\tmadd\tx2, x11, x3, x2\n\tmadd\tx2, x12, x4, x2\n\tldp\tx3, x4, [x9, #104]\n\tmul\tx5, x13, x5\n\tmadd\tx5, x14, x3, x5\n\tmadd\tx5, x15, x4, x5\n\tmov\tx3, #100\n\tmov\tx4, #10\n\tmul\tx3, x16, x3\n\tmadd\tx3, x17, x4, x3\n\tadd\tx3, x3, x1\n\tadd\tx2, x2, x5\n\tadd\tx2, x2, x3\n\tmov\tw4, #0xca00\n\tmovk\tw4, #0x3b9a, lsl #16\n\tmul\tx4, x8, x4\n\tmov\tx5, #99\n\tmsub\tx4, x2, x5, x4\n\tudiv\tx0, x4, x7\n\tret\n\t.p2align\t3\nLtab:\n\t.quad\t1844674407370955162\n\t.quad\t184467440737095517\n\t.quad\t18446744073709552\n\t.quad\t1844674407370956\n\t.quad\t184467440737096\n\t.quad\t18446744073710\n\t.quad\t1844674407371\n\t.quad\t184467440738\n\t.quad\t18446744074\n\t.quad\t100000000\n\t.quad\t10000000\n\t.quad\t1000000\n\t.quad\t100000\n\t.quad\t10000\n\t.quad\t1000\nLpow32:\n\t.long\t1\n\t.long\t10\n\t.long\t100\n\t.long\t1000\n\t.long\t10000\n\t.long\t100000\n\t.long\t1000000\n\t.long\t10000000\n\t.long\t100000000\n\t.long\t1000000000\n\t.p2align\t3\nLdiv:\n\t.quad\t10000000000\n\t.quad\t1000000000\n\t.quad\t100000000\n\t.quad\t10000000\n\t.quad\t1000000\n\t.quad\t100000\n\t.quad\t10000\n\t.quad\t1000\n\t.quad\t100\n\t.quad\t10\n\t.quad\t1\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "5c9dc0b34a2b3e84332d51974deef44d1f746a6460dabcbaf50998536c1d5394",
+  "2": "315f04f37602e17d2b9029dda5aa8595684691ed0e99b3b7c03707577290602f",
+  "3": "5c9dc0b34a2b3e84332d51974deef44d1f746a6460dabcbaf50998536c1d5394"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.305108390079
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.114740006745457
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.202873591090556
+  }
+ ]
+}

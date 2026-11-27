@@ -1,0 +1,34 @@
+{
+ "run_id": 22,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.868753903246979,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_max_subarray\n\t.p2align\t2\n_max_subarray:\n\tmov\tx8, #0\n\tcmp\tw1, #1\n\tb.lt\tLdone\n\tmov\tx10, #0\n\tmov\tw7, w1\n\tand\tx1, x7, #3\n\tlsr\tx9, x7, #2\n\tcbz\tx9, Ltail\nLblock:\n\tldpsw\tx11, x12, [x0]\n\tldpsw\tx13, x14, [x0, #8]\n\tadd\tx0, x0, #16\n\tadd\tx15, x11, x12\n\tadd\tx16, x15, x13\n\tadd\tx17, x16, x14\n\tcmp\tx11, x15\n\tcsel\tx2, x11, x15, gt\n\tcmp\tx2, x16\n\tcsel\tx2, x2, x16, gt\n\tcmp\tx2, x17\n\tcsel\tx2, x2, x17, gt\n\tbic\tx3, x11, x11, asr #63\n\tadd\tx5, x3, x12\n\tbic\tx5, x5, x5, asr #63\n\tcmp\tx3, x5\n\tcsel\tx4, x3, x5, gt\n\tadd\tx6, x5, x13\n\tbic\tx6, x6, x6, asr #63\n\tcmp\tx4, x6\n\tcsel\tx4, x4, x6, gt\n\tadd\tx7, x6, x14\n\tbic\tx7, x7, x7, asr #63\n\tcmp\tx4, x7\n\tcsel\tx4, x4, x7, gt\n\tadd\tx5, x10, x2\n\tcmp\tx5, x4\n\tcsel\tx5, x5, x4, gt\n\tcmp\tx5, x8\n\tcsel\tx8, x5, x8, gt\n\tadd\tx6, x10, x17\n\tcmp\tx6, x7\n\tcsel\tx10, x6, x7, gt\n\tsubs\tx9, x9, #1\n\tb.ne\tLblock\nLtail:\n\tcbz\tx1, Ldone\nLtloop:\n\tldrsw\tx11, [x0], #4\n\tadd\tx10, x10, x11\n\tbic\tx10, x10, x10, asr #63\n\tcmp\tx10, x8\n\tcsel\tx8, x10, x8, gt\n\tsubs\tx1, x1, #1\n\tb.ne\tLtloop\nLdone:\n\tmov\tx0, x8\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "b561c5b836b849f5ec484fed6d7b255e3d801e66fa4b2d494f552d34a6e84715",
+  "2": "8444b9b0f65cf91f8413acf427f6ab413de9e0d93327f1fbf03d29b776a302e4",
+  "3": "b561c5b836b849f5ec484fed6d7b255e3d801e66fa4b2d494f552d34a6e84715"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.868753903246979
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.8499922313319275
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.8712097722598335
+  }
+ ]
+}

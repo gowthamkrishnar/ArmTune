@@ -1,0 +1,28 @@
+name: abs_diff
+category: arithmetic
+description: Absolute difference of two signed ints as unsigned.
+returns: uint32
+args:
+  - name: a
+    type: int32
+    range: [-2147483648, 2147483647]
+  - name: b
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {a: 0, b: 0}
+    expected: 0
+  - args: {a: 5, b: 3}
+    expected: 2
+  - args: {a: 3, b: 5}
+    expected: 2
+  - args: {a: -7, b: 7}
+    expected: 14
+  - args: {a: 2147483647, b: -2147483648}
+    expected: 4294967295
+  - args: {a: -2147483648, b: 2147483647}
+    expected: 4294967295
+  - args: {a: -1, b: 0}
+    expected: 1
+  - args: {a: -2147483648, b: -2147483648}
+    expected: 0

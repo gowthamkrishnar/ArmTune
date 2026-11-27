@@ -1,0 +1,34 @@
+{
+ "run_id": 26,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.0001028646519767,
+ "best_asm": "#include <stdint.h>\n\n/* umull + lsr is already minimal. */\nuint32_t mul_hi_u32(uint32_t a, uint32_t b) {\n    return (uint32_t)(((uint64_t)a * b) >> 32);\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "3426de21bd7137a1885a518966d925eaaad903d16a9c6052f2287fb673174915",
+  "2": "3426de21bd7137a1885a518966d925eaaad903d16a9c6052f2287fb673174915",
+  "3": "3426de21bd7137a1885a518966d925eaaad903d16a9c6052f2287fb673174915"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0001028646519767
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  }
+ ]
+}

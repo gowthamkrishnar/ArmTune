@@ -1,0 +1,31 @@
+name: clamp
+category: branches
+description: Clamp x into [lo, hi] (lo checked first).
+returns: int32
+args:
+  - name: x
+    type: int32
+    range: [-2147483648, 2147483647]
+  - name: lo
+    type: int32
+    range: [-2147483648, 2147483647]
+  - name: hi
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {x: 5, lo: 0, hi: 10}
+    expected: 5
+  - args: {x: -5, lo: 0, hi: 10}
+    expected: 0
+  - args: {x: 15, lo: 0, hi: 10}
+    expected: 10
+  - args: {x: 0, lo: 0, hi: 10}
+    expected: 0
+  - args: {x: 10, lo: 0, hi: 10}
+    expected: 10
+  - args: {x: -2147483648, lo: -100, hi: 100}
+    expected: -100
+  - args: {x: 2147483647, lo: -100, hi: 100}
+    expected: 100
+  - args: {x: 3, lo: 7, hi: 2}
+    expected: 7

@@ -1,0 +1,18 @@
+--- a/linux_bits.c
++++ b/linux_bits.c
+@@ -17,6 +17,7 @@
+ }
+ 
+ /* Find first set bit, 0-based (64-bit word; result is meaningless for 0). */
++#if !(defined(__APPLE__) && defined(__aarch64__) && defined(ARMTUNE_ASM))  /* armtune: generic___ffs is in .armtune/out/generic___ffs.s */
+ unsigned long generic___ffs(unsigned long word) {
+     unsigned long num = 0;
+ 
+@@ -28,6 +29,7 @@
+     if ((word & 0x1) == 0)    { num += 1; }
+     return num;
+ }
++#endif
+ 
+ /* Population count, the classic SWAR way. */
+ unsigned int __sw_hweight32(unsigned int w) {

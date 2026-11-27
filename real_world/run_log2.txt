@@ -1,0 +1,38 @@
+=== set 2: generic_fls generic___ffs __sw_hweight32  (16:03)
+--- generic_fls skipped
+--- generic___ffs with gemini-3.5-flash  (16:03)
+optimising generic___ffs (linux_bits.c:20)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+| `generic___ffs` | linux_bits.c:20 | error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ch
+--- gemini-3.5-flash failed; switching model
+--- generic___ffs with gemini-3.8-flash  (16:04)
+optimising generic___ffs (linux_bits.c:20)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+| `generic___ffs` | linux_bits.c:20 | error: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand.
+--- gemini-3.8-flash failed; switching model
+--- generic___ffs with gemini-3.7-flash  (16:18)
+optimising generic___ffs (linux_bits.c:20)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+| `generic___ffs` | linux_bits.c:20 | error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ch
+--- gemini-3.7-flash failed; switching model
+--- generic___ffs with gemini-flash-latest  (16:20)
+optimising generic___ffs (linux_bits.c:20)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+| `generic___ffs` | linux_bits.c:20 | error: ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please ch
+--- gemini-flash-latest failed; switching model

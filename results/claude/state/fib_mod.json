@@ -1,0 +1,41 @@
+{
+ "run_id": 15,
+ "round": 4,
+ "best_round": 2,
+ "best_speedup": 1017.6976594617489,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_fib_mod\n\t.p2align\t2\n_fib_mod:\n\tcbz\tw0, Lzero\n\tclz\tw9, w0\n\tmov\tw10, #30\n\tsubs\tw9, w10, w9\n\tmov\tw8, #1\n\tmov\tw11, #1\n\tb.mi\tLdone\nLloop:\n\tsub\tw12, w8, w11, lsl #1\n\tmneg\tw12, w12, w8\n\tmul\tw13, w8, w8\n\tmul\tw14, w11, w11\n\tadd\tw13, w13, w14\n\tlsr\tw15, w0, w9\n\ttst\tw15, #1\n\tadd\tw14, w12, w13\n\tcsel\tw8, w13, w12, ne\n\tcsel\tw11, w14, w13, ne\n\tsubs\tw9, w9, #1\n\tb.pl\tLloop\nLdone:\n\tmov\tw0, w8\n\tret\nLzero:\n\tmov\tw0, #0\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "9821b87304cbf59193ea965fd18f692dd3eab064fbb0ba41f873b601979a49c7",
+  "2": "29a3c9efb29e900fd41b7650d493e17d0bc892816e32aa64084a9cdca976eaee",
+  "3": "29a3c9efb29e900fd41b7650d493e17d0bc892816e32aa64084a9cdca976eaee",
+  "4": "29a3c9efb29e900fd41b7650d493e17d0bc892816e32aa64084a9cdca976eaee"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 817.8528297568715
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1017.6976594617489
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 966.4329171748093
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1014.3385122313904
+  }
+ ]
+}

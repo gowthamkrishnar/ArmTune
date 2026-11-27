@@ -1,0 +1,34 @@
+{
+ "run_id": 19,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.4558528634525643,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_is_leap_year\n\t.p2align\t2\n_is_leap_year:\n\tmov\tw8, #23593\n\tmovk\tw8, #49807, lsl #16\n\tmov\tw9, #47184\n\tmovk\tw9, #1310, lsl #16\n\tmadd\tw8, w0, w8, w9\n\tmov\tw10, #28832\n\tmovk\tw10, #2621, lsl #16\n\tcmp\tw8, w10\n\tmov\tw11, #3\n\tmov\tw12, #15\n\tcsel\tw11, w12, w11, ls\n\ttst\tw0, w11\n\tcset\tw0, eq\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "dd01e45b7e3dfd3846d2869bda69429103a8ef9e8688de2c54f356492a42fb48",
+  "2": "dd01e45b7e3dfd3846d2869bda69429103a8ef9e8688de2c54f356492a42fb48",
+  "3": "dd01e45b7e3dfd3846d2869bda69429103a8ef9e8688de2c54f356492a42fb48"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.4558528634525643
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.4521264991477676
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.44483664159783
+  }
+ ]
+}

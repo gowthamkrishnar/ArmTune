@@ -1,0 +1,41 @@
+{
+ "run_id": 32,
+ "round": 4,
+ "best_round": 2,
+ "best_speedup": 1.4410776550507258,
+ "best_asm": "#include <stdint.h>\n#include <arm_neon.h>\n\n/* |a[i]| in 32-bit lanes with abs (INT32_MIN stays 0x80000000 = 2^31 read as unsigned,\n   which is the right magnitude), then uadalp (vpadalq_u32) adds adjacent pairs into\n   64-bit lanes and accumulates: two instructions per four elements.\n   The tail is one overlapping 4-block whose already-summed lanes are zeroed, so there is\n   no scalar loop for n >= 4. 256 * 2^31 fits easily in 64 bits. */\nint64_t sum_abs(const int32_t *a, int32_t n) {\n    if (n < 4) {\n        int64_t s = 0;\n        for (int32_t i = 0; i < n; i++) {\n            int64_t x = a[i];\n            s += x < 0 ? -x : x;\n        }\n        return s;\n    }\n    uint64x2_t s0 = vdupq_n_u64(0), s1 = s0, s2 = s0, s3 = s0;\n    int32_t i = 0;\n    for (; i + 16 <= n; i += 16) {\n        s0 = vpadalq_u32(s0, vreinterpretq_u32_s32(vabsq_s32(vld1q_s32(a + i))));\n        s1 = vpadalq_u32(s1, vreinterpretq_u32_s32(vabsq_s32(vld1q_s32(a + i + 4))));\n        s2 = vpadalq_u32(s2, vreinterpretq_u32_s32(vabsq_s32(vld1q_s32(a + i + 8))));\n        s3 = vpadalq_u32(s3, vreinterpretq_u32_s32(vabsq_s32(vld1q_s32(a + i + 12))));\n    }\n    for (; i + 4 <= n; i += 4)\n        s0 = vpadalq_u32(s0, vreinterpretq_u32_s32(vabsq_s32(vld1q_s32(a + i))));\n    if (i < n) {\n        static const int32_t idx[4] = {0, 1, 2, 3};\n        uint32x4_t keep = vcgeq_s32(vld1q_s32(idx), vdupq_n_s32(i - (n - 4)));\n        uint32x4_t v = vandq_u32(vreinterpretq_u32_s32(vabsq_s32(vld1q_s32(a + n - 4))), keep);\n        s1 = vpadalq_u32(s1, v);\n    }\n    return (int64_t)vaddvq_u64(vaddq_u64(vaddq_u64(s0, s1), vaddq_u64(s2, s3)));\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "bf41afc69812100ed706ef8157932b17134bc53b28c84d5b327e0fe364b81a98",
+  "2": "da7d11bd6750b07bc73309fec1ab6c1dccfe84ee087d82e58622bb8859f35e32",
+  "3": "6695103b46667d59e0bfb14086d7ee81f8f4e54bacafd7844b1bbc9d8a53ff9c",
+  "4": "da7d11bd6750b07bc73309fec1ab6c1dccfe84ee087d82e58622bb8859f35e32"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.0831892100836067
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.4410776550507258
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.3733177304742612
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.438800407269731
+  }
+ ]
+}

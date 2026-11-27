@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ArmTune · sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="signin">
+  <form method="post" action="/login">
+    <p class="mark">ArmTune <small>verified ARM64 assembly</small></p>
+    <p class="flash" id="flash" hidden></p>
+    <label>
+      <span class="label">Password</span>
+      <input class="field" type="password" name="password" id="password" autocomplete="current-password" required autofocus>
+    </label>
+    <button class="go" type="submit">Sign in</button>
+  </form>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const flash = document.getElementById("flash");
+  if (q.has("wrong")) { flash.textContent = "That password is not right."; flash.hidden = false; }
+  fetch("/api/access").then((r) => r.json()).then((a) => {
+    if (a.state === "locked") {
+      flash.textContent = "No password is set, so this dashboard is locked. Set ARMTUNE_DASHBOARD_PASSWORD on the server.";
+      flash.hidden = false;
+      document.querySelectorAll("input, button").forEach((el) => { el.disabled = true; });
+    }
+  }).catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "run_id": 38,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.635120515320068,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_triangle_type\n\t.p2align\t2\n_triangle_type:\n\tmov\tw9, w0\n\tmov\tw10, w1\n\tmov\tw11, w2\n\tadd\tx12, x9, x10\n\tadd\tx13, x9, x11\n\tadd\tx14, x10, x11\n\tcmp\tw0, w1\n\tccmp\tw1, w2, #0, eq\n\tcset\tw5, eq\n\tcmp\tw0, w2\n\tccmp\tw0, w1, #4, ne\n\tccmp\tw1, w2, #4, ne\n\tcset\tw6, eq\n\tmov\tw7, #3\n\tsub\tw7, w7, w6\n\tsub\tw7, w7, w5\n\tcmp\tw0, #0\n\tccmp\tw1, #0, #4, gt\n\tccmp\tw2, #0, #4, gt\n\tccmp\tx12, x11, #4, gt\n\tccmp\tx13, x10, #4, hi\n\tccmp\tx14, x9, #4, hi\n\tcsel\tw0, w7, wzr, hi\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "6ddbc48ee2487b30ce1f9de737bf3f0874f3fb6c100a84a9b9885c4a408a166d",
+  "2": "b3e867110f46c56eb7ba01d9a0f8031bd7faf08ea82c1012259120e550c6172b",
+  "3": "6ddbc48ee2487b30ce1f9de737bf3f0874f3fb6c100a84a9b9885c4a408a166d"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.635120515320068
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.5860724891530655
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.6647236760967976
+  }
+ ]
+}

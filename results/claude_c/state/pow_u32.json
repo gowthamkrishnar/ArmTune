@@ -1,0 +1,48 @@
+{
+ "run_id": 30,
+ "round": 5,
+ "best_round": 3,
+ "best_speedup": 5.037715151094833,
+ "best_asm": "#include <stdint.h>\n\n/* base^exp mod 2^32 without a long squaring chain for odd bases.\n   base = 2^k * b with b odd: the result is 0 once k*exp >= 32, otherwise\n   b^exp << (k*exp), so every base takes the same branch-free odd path. Odd b: the odd residues mod 2^32 are {+1, -1} x <5>, 5 of order 2^30. Pick\n   s = +-1 and t < 64 with s*5^t == b (mod 256), and let u = b * (s*5^t)^-1, so\n   u == 1 (mod 256), u = 1 + w with 2^8 | w. Then\n     b^e = s^e * 5^(t*e mod 2^30) * (1 + w)^e,\n     (1 + w)^e = 1 + e*w + C(e,2)*w^2 + C(e,3)*w^3   (mod 2^32, since 2^32 | w^4),\n   with e reduced mod 2^30 (the group exponent). 5^n comes from three tables of\n   5^(i), 5^(1024 i), 5^(2^20 i). Tables are built on the first call. */\nstatic uint8_t T[256];          /* t for each odd residue mod 256 */\nstatic uint8_t NEG[256];        /* 1 if s = -1 */\nstatic uint32_t INV[256];       /* (s * 5^t)^-1 mod 2^32 */\nstatic uint32_t P0[1024], P1[1024], P2[1024];\nstatic int ready;\n\nstatic uint32_t inverse(uint32_t v) {        /* v odd; Newton: each step doubles the bits */\n    uint32_t x = v;                          /* correct to 3 bits */\n    for (int i = 0; i < 5; i++)\n        x *= 2u - v * x;\n    return x;\n}\n\nstatic void init(void) {\n    uint32_t p = 1;\n    for (uint32_t t = 0; t < 64; t++) {      /* p = 5^t */\n        uint32_t r = p & 255u, q = (0u - p) & 255u;\n        T[r] = (uint8_t)t; NEG[r] = 0; INV[r] = inverse(p);\n        T[q] = (uint8_t)t; NEG[q] = 1; INV[q] = inverse(0u - p);\n        p *= 5u;\n    }\n    uint32_t a = 1, b1 = 1, c = 1;\n    uint32_t f1 = 1, f2 = 1;\n    for (int i = 0; i < 1024; i++) f1 *= 5u;          /* 5^1024 */\n    for (int i = 0; i < 1024; i++) f2 *= f1;          /* 5^(2^20) */\n    for (int i = 0; i < 1024; i++) {\n        P0[i] = a; P1[i] = b1; P2[i] = c;\n        a *= 5u; b1 *= f1; c *= f2;\n    }\n    ready = 1;\n}\n\nuint32_t pow_u32(uint32_t base, uint32_t exp) {\n    if (base == 0)\n        return exp == 0;                           /* 0^0 = 1, 0^e = 0 */\n    uint32_t k = (uint32_t)__builtin_ctz(base);    /* base = 2^k * odd */\n    uint64_t sh = (uint64_t)k * exp;\n    if (sh >= 32)\n        return 0;\n    base >>= k;                                    /* odd; base^exp = odd^exp << (k*exp) */\n    if (__builtin_expect(!ready, 0))\n        init();\n    uint32_t e = exp & ((1u << 30) - 1);\n    uint32_t r8 = base & 255u;\n    uint32_t w = base * INV[r8] - 1u;              /* divisible by 2^8 */\n    uint32_t n = ((uint32_t)T[r8] * e) & ((1u << 30) - 1);\n    uint32_t p5 = P0[n & 1023u] * P1[(n >> 10) & 1023u] * P2[n >> 20];\n    uint32_t c2 = (uint32_t)(((uint64_t)e * (e - 1u)) >> 1);   /* C(e,2), exact (e < 2^30) */\n    uint32_t c3 = c2 * (e - 2u) * 0xAAAAAAABu;     /* C(e,3): exact division by 3 */\n    uint32_t w2 = w * w;\n    uint32_t bin = 1u + e * w + c2 * w2 + c3 * w2 * w;\n    uint32_t res = p5 * bin;\n    res = (NEG[r8] & e) ? 0u - res : res;\n    return res << sh;                              /* sh < 32 */\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "dfea2e7770a0b6b420dbaf8dce6351e6b3b6eb2bd95e5029fe8370869007d54e",
+  "2": "15a522424f12e935c93834d65c2dab8cb771e71b2d2558e98136bf6d6f8b47f7",
+  "3": "4c7f369e836d43a46e431c13ca6ddbf39754be60369c0baaf1984f807e2d31de",
+  "4": "4c7f369e836d43a46e431c13ca6ddbf39754be60369c0baaf1984f807e2d31de",
+  "5": "4c7f369e836d43a46e431c13ca6ddbf39754be60369c0baaf1984f807e2d31de"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.208343423696845
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 4.8974637148027975
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 5.037715151094833
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 5.082600462700591
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 5.03612034729591
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+function            clang ns  gemini ns  claude ns  gemini  claude
+fmix32                 3.361      3.361      3.364   1.00x   1.00x
+fmix64                 3.366      3.363      3.369   1.00x   1.00x
+XXH32_round            1.803      1.804      1.804   1.00x   1.00x
+XXH32_avalanche        3.361      3.365      3.364   1.00x   1.00x
+XXH64_avalanche        3.366      3.362      3.368   1.00x   1.00x
+generic_fls            3.560      1.353      1.353   2.63x   2.63x
+generic___ffs          3.628      1.576      1.353   2.30x   2.68x
+__sw_hweight32         3.922      4.167      3.921   0.94x   1.00x
+musl_isdigit           1.579      1.580      1.578   1.00x   1.00x
+musl_toupper           1.579      1.579      1.579   1.00x   1.00x
+sqlite3VarintLen       2.510      2.469      2.024   1.02x   1.24x

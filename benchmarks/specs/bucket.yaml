@@ -1,0 +1,29 @@
+name: bucket
+category: branches
+description: "0 for negatives, else 1-4 by digit count (4 means 4+)."
+returns: int32
+args:
+  - name: x
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {x: -1}
+    expected: 0
+  - args: {x: 0}
+    expected: 1
+  - args: {x: 9}
+    expected: 1
+  - args: {x: 10}
+    expected: 2
+  - args: {x: 99}
+    expected: 2
+  - args: {x: 100}
+    expected: 3
+  - args: {x: 999}
+    expected: 3
+  - args: {x: 1000}
+    expected: 4
+  - args: {x: 2147483647}
+    expected: 4
+  - args: {x: -2147483648}
+    expected: 0

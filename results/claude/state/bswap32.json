@@ -1,0 +1,34 @@
+{
+ "run_id": 3,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.0,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_bswap32\n\t.p2align\t2\n_bswap32:\n\trev\tw0, w0\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "a947ddc599260deec249dd136508adc9997c8d8fd0ad24d0f2b7a56090a8b6fe",
+  "2": "a947ddc599260deec249dd136508adc9997c8d8fd0ad24d0f2b7a56090a8b6fe",
+  "3": "a947ddc599260deec249dd136508adc9997c8d8fd0ad24d0f2b7a56090a8b6fe"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 0.9981218660855083
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 0.999883464153426
+  }
+ ]
+}

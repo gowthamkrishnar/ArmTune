@@ -1,0 +1,48 @@
+{
+ "run_id": 5,
+ "round": 5,
+ "best_round": 4,
+ "best_speedup": 30.807668025253736,
+ "best_asm": "#include <stdint.h>\n\n/* Jump K steps of the shortcut map T(x) = x/2 (even) or (3x+1)/2 (odd) at once.\n   Write x = 2^K*h + l. While the coefficient of h stays even, the parity of each value\n   depends only on l, so after K shortcut steps x = 3^c[l]*h + d[l], and those K shortcut\n   steps are K + c[l] real Collatz steps (each odd step is two). Every shortcut step at\n   least halves x, so from x > 2^K no value in the jump reaches 1. Values <= 2^K use a\n   table of exact step counts. Tables are built once, on the first call.\n   Each jump entry is packed in one uint64 (one load per jump):\n   bits 0-23 = 3^c (< 3^13 < 2^21), bits 24-47 = d (< 2^24), bits 48-55 = K + c. */\n\n#define K 13\n#define M (1u << K)\n\nstatic uint64_t tab[M];\nstatic uint16_t small[M + 1];\nstatic int ready;\n\nstatic void init(void) {\n    for (uint32_t l = 0; l < M; l++) {\n        uint64_t v = l;\n        uint64_t p = 1, c = 0;\n        for (int j = 0; j < K; j++) {\n            if (v & 1) { v = (3 * v + 1) / 2; p *= 3; c++; }\n            else v /= 2;\n        }\n        tab[l] = p | (v << 24) | ((uint64_t)(K + c) << 48);\n    }\n    for (uint32_t s = 1; s <= M; s++) {\n        uint64_t v = s;\n        uint32_t steps = 0;\n        while (v != 1) { v = (v & 1) ? 3 * v + 1 : v / 2; steps++; }\n        small[s] = (uint16_t)steps;\n    }\n    ready = 1;\n}\n\nint32_t collatz_steps(uint32_t n) {\n    if (__builtin_expect(!ready, 0))\n        init();\n    uint64_t x = n;\n    int32_t steps = 0;\n    while (x > M) {\n        uint64_t e = tab[x & (M - 1)];\n        x = (e & 0xFFFFFF) * (x >> K) + ((e >> 24) & 0xFFFFFF);\n        steps += (int32_t)(e >> 48);\n    }\n    return steps + small[x];\n}\n",
+ "no_gain": 1,
+ "done": true,
+ "hashes": {
+  "1": "1a4484f073de873e97e375e04df74aca0e1a447394a4b828cebd2503c1544bbf",
+  "2": "d5eaa2b4c34313c03c7be2e146b0a1bf90925f14edfb622af6c145d57aa46de5",
+  "3": "cfc385611542c346772a339d9be365f4c995bc8ff43caa6c437f44652547fd96",
+  "4": "b924877fc6023aa3b286f71404b137e129ef051a373c1e0ce32d5f1025bc32b1",
+  "5": "b924877fc6023aa3b286f71404b137e129ef051a373c1e0ce32d5f1025bc32b1"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.5847711875770294
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 26.675463983372666
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 29.448291734616664
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 30.807668025253736
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 30.833777636767866
+  }
+ ]
+}

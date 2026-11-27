@@ -1,0 +1,25 @@
+name: fib_mod
+category: loops
+description: "n-th Fibonacci number mod 2^32, n <= 10^5."
+returns: uint32
+args:
+  - name: n
+    type: uint32
+    range: [0, 100000]
+tests:
+  - args: {n: 0}
+    expected: 0
+  - args: {n: 1}
+    expected: 1
+  - args: {n: 2}
+    expected: 1
+  - args: {n: 10}
+    expected: 55
+  - args: {n: 47}
+    expected: 2971215073
+  - args: {n: 48}
+    expected: 512559680
+  - args: {n: 100}
+    expected: 3314859971
+  - args: {n: 1000}
+    expected: 1556111435

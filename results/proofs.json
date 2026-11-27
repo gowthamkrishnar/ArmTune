@@ -1,0 +1,722 @@
+[
+ {
+  "function": "abs_diff",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "abs_diff",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.007,
+  "note": "",
+  "checked_at": "2026-11-27T12:04:38+00:00"
+ },
+ {
+  "function": "argmax",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "argmax",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "avg_floor",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "avg_floor",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "bswap32",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "bswap32",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "bucket",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "bucket",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "char_class",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "char_class",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "clamp",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "clamp",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "clz32",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "clz32",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "collatz_steps",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "original: out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "collatz_steps",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 60.0,
+  "note": "original: out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "count_digits",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "count_digits",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.2,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "count_equal",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "count_equal",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "ctz32",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "ctz32",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "div_round_up",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "div_round_up",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "fib_mod",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "original: out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "fib_mod",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 60.0,
+  "note": "original: out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "gcd",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "original: out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "gcd",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 60.1,
+  "note": "original: out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "iabs",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "iabs",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "is_leap_year",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "Z3 ran out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "is_leap_year",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 60.0,
+  "note": "Z3 ran out of time",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "is_power_of_two",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "is_power_of_two",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "is_sorted",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "is_sorted",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "isqrt",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "original: more than 4000 paths",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "isqrt",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 13.0,
+  "note": "original: more than 4000 paths",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "max3",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "max3",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.2,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "max_array",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "max_array",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-27T12:04:38+00:00"
+ },
+ {
+  "function": "max_subarray",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "max_subarray",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "median3",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "median3",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 2.9,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "min_array",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "min_array",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "mod_floor",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "mod_floor",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "mul_hi_u32",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "mul_hi_u32",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "next_power_of_two",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "next_power_of_two",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "parity",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "parity",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.2,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "poly_eval",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "poly_eval",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "popcount",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "popcount",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.2,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "pow_u32",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "original: terms grew too large at line 24 (Overflow encountered when expanding vector)",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "pow_u32",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 14.3,
+  "note": "original: terms grew too large at line 24 (Overflow encountered when expanding vector)",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "reverse_bits",
+  "category": "bits",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "reverse_bits",
+  "category": "bits",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "reverse_digits",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "reverse_digits",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 22.8,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sat_add",
+  "category": "arithmetic",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sat_add",
+  "category": "arithmetic",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.1,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sign",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sign",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.0,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sum_abs",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sum_abs",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sum_array",
+  "category": "arrays",
+  "opt": "O2",
+  "verdict": "unknown",
+  "seconds": null,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sum_array",
+  "category": "arrays",
+  "opt": "O3",
+  "verdict": "unknown",
+  "seconds": 0.0,
+  "note": "array (pointer) arguments are not modelled",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sum_digits",
+  "category": "loops",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "sum_digits",
+  "category": "loops",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 0.4,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "triangle_type",
+  "category": "branches",
+  "opt": "O2",
+  "verdict": "proved",
+  "seconds": null,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ },
+ {
+  "function": "triangle_type",
+  "category": "branches",
+  "opt": "O3",
+  "verdict": "proved",
+  "seconds": 7.3,
+  "note": "",
+  "checked_at": "2026-11-02T09:00:00+00:00"
+ }
+]

@@ -1,0 +1,34 @@
+{
+ "run_id": 3,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.0,
+ "best_asm": "#include <stdint.h>\n\n/* clang -O3 already compiles this to a single `rev`; nothing is cheaper. */\nuint32_t bswap32(uint32_t x) {\n    return __builtin_bswap32(x);\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "4362d57012786ef6a2fa6827f39f4777df4d034aa2f7c07c3c6f87f1efe65737",
+  "2": "4362d57012786ef6a2fa6827f39f4777df4d034aa2f7c07c3c6f87f1efe65737",
+  "3": "4362d57012786ef6a2fa6827f39f4777df4d034aa2f7c07c3c6f87f1efe65737"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 0.9998934103621115
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  }
+ ]
+}

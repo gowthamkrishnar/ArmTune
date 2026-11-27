@@ -1,0 +1,34 @@
+{
+ "run_id": 39,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 3.327077560248497,
+ "best_asm": "#include <stdint.h>\n\n/* No digit loop: split n = a*10^8 + b*10^4 + c (a < 43, b, c < 10^4) with\n   constant divisions (multiply + shift), then add three lookups in a table of digit sums\n   of 0..9999 (built on the first call). Leading zeros add nothing. */\nstatic uint8_t DS4[10000];\nstatic int ready;\n\nstatic void init(void) {\n    for (uint32_t x = 0; x < 10000; x++)\n        DS4[x] = (uint8_t)(x % 10 + x / 10 % 10 + x / 100 % 10 + x / 1000);\n    ready = 1;\n}\n\nuint32_t sum_digits(uint32_t n) {\n    if (__builtin_expect(!ready, 0))\n        init();\n    uint32_t a = n / 100000000u;\n    uint32_t r = n - a * 100000000u;\n    uint32_t b = r / 10000u, c = r % 10000u;\n    return (uint32_t)DS4[a] + DS4[b] + DS4[c];\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "37cabec4fceb69b561365d94350a4c71fc7d03ab3f169ad7fa7410675c2ca64a",
+  "2": "37cabec4fceb69b561365d94350a4c71fc7d03ab3f169ad7fa7410675c2ca64a",
+  "3": "37cabec4fceb69b561365d94350a4c71fc7d03ab3f169ad7fa7410675c2ca64a"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 3.327077560248497
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 3.331848420884145
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 3.3378907774031874
+  }
+ ]
+}

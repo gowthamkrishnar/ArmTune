@@ -1,0 +1,41 @@
+{
+ "run_id": 12,
+ "round": 4,
+ "best_round": 2,
+ "best_speedup": 2.118753773316737,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_is_sorted\n\t.p2align\t2\n_is_sorted:\n\tcmp\tw1, #5\n\tb.lt\tLsmall\n\tmov\tw9, w1\n\tsub\tx9, x9, #1\n\tmov\tx8, x0\nLvec8:\n\tcmp\tx9, #8\n\tb.lo\tLvec\n\tldp\tq0, q2, [x8]\n\tldur\tq1, [x8, #4]\n\tldur\tq3, [x8, #20]\n\tcmgt\tv0.4s, v0.4s, v1.4s\n\tcmgt\tv2.4s, v2.4s, v3.4s\n\torr\tv0.16b, v0.16b, v2.16b\n\tshrn\tv0.4h, v0.4s, #16\n\tfmov\tx10, d0\n\tcbnz\tx10, Lno\n\tadd\tx8, x8, #32\n\tsub\tx9, x9, #8\n\tb\tLvec8\nLvec:\n\tcmp\tx9, #4\n\tb.lo\tLvtail\n\tldr\tq0, [x8]\n\tldr\tq1, [x8, #4]\n\tcmgt\tv0.4s, v0.4s, v1.4s\n\tshrn\tv0.4h, v0.4s, #16\n\tfmov\tx10, d0\n\tcbnz\tx10, Lno\n\tadd\tx8, x8, #16\n\tsub\tx9, x9, #4\n\tb\tLvec\nLvtail:\n\tcbz\tx9, Lyes\n\tmov\tw9, w1\n\tadd\tx8, x0, x9, lsl #2\n\tldur\tq0, [x8, #-20]\n\tldur\tq1, [x8, #-16]\n\tcmgt\tv0.4s, v0.4s, v1.4s\n\tshrn\tv0.4h, v0.4s, #16\n\tfmov\tx10, d0\n\tcbnz\tx10, Lno\nLyes:\n\tmov\tw0, #1\n\tret\nLsmall:\n\tcmp\tw1, #2\n\tb.lt\tLyes\n\tmov\tw9, w1\n\tsub\tx9, x9, #1\n\tmov\tx8, x0\nLsloop:\n\tldp\tw10, w11, [x8]\n\tcmp\tw10, w11\n\tb.gt\tLno\n\tadd\tx8, x8, #4\n\tsubs\tx9, x9, #1\n\tb.ne\tLsloop\n\tb\tLyes\nLno:\n\tmov\tw0, #0\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "418c924a48f88858938dd595509a04f02e687d7be8a2b770411cccc911075c13",
+  "2": "741b3eea3519f26db0a0ab0a712318415996ca69f46da6710ce6f088dff107e6",
+  "3": "701a854b23dd2035c8f233939b8f0b26788cda2f0669563fb0ee9d136dc3b790",
+  "4": "741b3eea3519f26db0a0ab0a712318415996ca69f46da6710ce6f088dff107e6"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.0551480081486084
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.118753773316737
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.751614873470362
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 2.118641442218912
+  }
+ ]
+}

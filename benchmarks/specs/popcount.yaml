@@ -1,0 +1,23 @@
+name: popcount
+category: bits
+description: Number of set bits in a 32-bit word.
+returns: int32
+args:
+  - name: x
+    type: uint32
+    range: [0, 4294967295]
+tests:
+  - args: {x: 0}
+    expected: 0
+  - args: {x: 1}
+    expected: 1
+  - args: {x: 255}
+    expected: 8
+  - args: {x: 4294967295}
+    expected: 32
+  - args: {x: 2147483648}
+    expected: 1
+  - args: {x: 305419896}
+    expected: 13
+  - args: {x: 2863311530}
+    expected: 16

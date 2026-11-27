@@ -1,0 +1,28 @@
+name: sat_add
+category: arithmetic
+description: "a + b clamped to the int32 range."
+returns: int32
+args:
+  - name: a
+    type: int32
+    range: [-2147483648, 2147483647]
+  - name: b
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {a: 1, b: 2}
+    expected: 3
+  - args: {a: -5, b: 3}
+    expected: -2
+  - args: {a: 2147483647, b: 1}
+    expected: 2147483647
+  - args: {a: -2147483648, b: -1}
+    expected: -2147483648
+  - args: {a: 2147483647, b: 2147483647}
+    expected: 2147483647
+  - args: {a: -2147483648, b: -2147483648}
+    expected: -2147483648
+  - args: {a: 2147483647, b: -2147483648}
+    expected: -1
+  - args: {a: 0, b: 0}
+    expected: 0

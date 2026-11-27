@@ -1,0 +1,29 @@
+name: isqrt
+category: loops
+description: Integer square root, floor(sqrt(n)).
+returns: uint32
+args:
+  - name: n
+    type: uint32
+    range: [0, 4294967295]
+tests:
+  - args: {n: 0}
+    expected: 0
+  - args: {n: 1}
+    expected: 1
+  - args: {n: 2}
+    expected: 1
+  - args: {n: 3}
+    expected: 1
+  - args: {n: 4}
+    expected: 2
+  - args: {n: 15}
+    expected: 3
+  - args: {n: 16}
+    expected: 4
+  - args: {n: 1000000}
+    expected: 1000
+  - args: {n: 4294967295}
+    expected: 65535
+  - args: {n: 4294836225}
+    expected: 65535

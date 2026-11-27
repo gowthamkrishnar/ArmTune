@@ -1,0 +1,48 @@
+{
+ "run_id": 20,
+ "round": 5,
+ "best_round": 3,
+ "best_speedup": 1.6329281253285854,
+ "best_asm": "#include <stdint.h>\n\n/* Binary GCD (Stein) after one Euclid step, shorter dependency chain per step: with a, b both odd,\n   d = a - b; its trailing zeros equal those of |d|, so ctz(d), |d| and min(a, b) are all\n   computed in parallel from the same subtraction, then (a, b) = (|d| >> ctz(d), min).\n   gcd(x, 0) = x. */\nuint32_t gcd(uint32_t a, uint32_t b) {\n    /* One Euclid step first (a hardware divide is fast): it removes a large quotient\n       that binary GCD would need many subtractions for. gcd(a, b) = gcd(b, a % b). */\n    if (b == 0)\n        return a;\n    if (a >= b) {\n        a %= b;\n        if (a == 0)\n            return b;\n    } else if (a == 0) {\n        return b;\n    } else {\n        b %= a;\n        if (b == 0)\n            return a;\n    }\n    int shift = __builtin_ctz(a | b);\n    a >>= __builtin_ctz(a);\n    b >>= __builtin_ctz(b);\n    for (;;) {\n        uint32_t d = a - b;\n        if (d == 0)\n            break;\n        int s = __builtin_ctz(d);\n        uint32_t m = a < b ? a : b;\n        uint32_t ad = a < b ? 0u - d : d;\n        a = ad >> s;\n        b = m;\n    }\n    return a << shift;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "683fd6c254df3df7a1bd33448d13a36dbfce6285a1b77f6fcf8ff804a272d5d0",
+  "2": "6beefa9fb7fb6599f34d20febc18338fc8ef76bc80477d572ad3abfc62d3b481",
+  "3": "e2fb2a2d8f8e44f3316f73c1085a59e9c73b096021053c05615e9473dd00a096",
+  "4": "ac6523bf11f96a000bf8cd2d3529a4d43ceb38427c52f7845121c03b10ef9fd8",
+  "5": "e2fb2a2d8f8e44f3316f73c1085a59e9c73b096021053c05615e9473dd00a096"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 0.8183122780877695
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.0501369348802108
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.6329281253285854
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.407046205700192
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.5913145459734925
+  }
+ ]
+}

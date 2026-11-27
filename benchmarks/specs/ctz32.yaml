@@ -1,0 +1,21 @@
+name: ctz32
+category: bits
+description: "Count trailing zero bits (32 for 0)."
+returns: int32
+args:
+  - name: x
+    type: uint32
+    range: [0, 4294967295]
+tests:
+  - args: {x: 0}
+    expected: 32
+  - args: {x: 1}
+    expected: 0
+  - args: {x: 2147483648}
+    expected: 31
+  - args: {x: 4294967295}
+    expected: 0
+  - args: {x: 4294901760}
+    expected: 16
+  - args: {x: 12}
+    expected: 2

@@ -1,0 +1,48 @@
+{
+ "run_id": 10,
+ "round": 5,
+ "best_round": 3,
+ "best_speedup": 3.6267002640658896,
+ "best_asm": "#include <stdint.h>\n\n/* Branchless digit count from the bit length. For i = floor(log2 n), n lies in\n   [2^i, 2^(i+1)). That range holds at most one power of ten 10^k:\n   - none: every n in it has the same digit count d, entry = d << 32;\n   - 10^k: n has k digits below 10^k and k+1 from it on, entry = ((k+1) << 32) - 10^k,\n     so (n + entry) >> 32 is k+1 when n >= 10^k and k when n < 10^k (n < 2^32).\n   Powers of ten: 10 in i=3, 100 in i=6, 1e3 in i=9, 1e4 in i=13, 1e5 in i=16,\n   1e6 in i=19, 1e7 in i=23, 1e8 in i=26, 1e9 in i=29. */\n#define D(d) ((uint64_t)(d) << 32)\nstatic const uint64_t entry[32] = {\n    D(1), D(1), D(1), D(2) - 10,                                     /* i = 0..3   */\n    D(2), D(2), D(3) - 100,                                          /* i = 4..6   */\n    D(3), D(3), D(4) - 1000,                                         /* i = 7..9   */\n    D(4), D(4), D(4), D(5) - 10000,                                  /* i = 10..13 */\n    D(5), D(5), D(6) - 100000,                                       /* i = 14..16 */\n    D(6), D(6), D(7) - 1000000,                                      /* i = 17..19 */\n    D(7), D(7), D(7), D(8) - 10000000,                               /* i = 20..23 */\n    D(8), D(8), D(9) - 100000000,                                    /* i = 24..26 */\n    D(9), D(9), D(10) - 1000000000,                                  /* i = 27..29 */\n    D(10), D(10),                                                    /* i = 30..31 */\n};\n\nint32_t count_digits(uint32_t n) {\n    uint32_t i = 31 - (uint32_t)__builtin_clz(n | 1);   /* n | 1 != 0; count_digits(0) = 1 */\n    return (int32_t)(((uint64_t)n + entry[i]) >> 32);\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "07e6cdd1257808878c29f53dd8df065f94a1615002b4caeffc7ae5a7b5eea81e",
+  "2": "07e6cdd1257808878c29f53dd8df065f94a1615002b4caeffc7ae5a7b5eea81e",
+  "3": "07e6cdd1257808878c29f53dd8df065f94a1615002b4caeffc7ae5a7b5eea81e",
+  "4": "07e6cdd1257808878c29f53dd8df065f94a1615002b4caeffc7ae5a7b5eea81e",
+  "5": "07e6cdd1257808878c29f53dd8df065f94a1615002b4caeffc7ae5a7b5eea81e"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 3.360950697466086
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 3.539699657578503
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 3.6267002640658896
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 3.3891403607874864
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 3.383797367473906
+  }
+ ]
+}

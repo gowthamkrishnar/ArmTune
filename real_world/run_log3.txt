@@ -1,0 +1,59 @@
+=== set 2: generic_fls generic___ffs __sw_hweight32  (16:25)
+--- generic_fls skipped
+--- generic___ffs with gemini-3.6-flash  (16:25)
+optimising generic___ffs (linux_bits.c:20)
+  round 1: passed, 1.71x (proved)
+  round 2: passed, 1.71x (proved)
+  round 3: passed, 1.71x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 1 proposed (proved and faster than clang -O3)
+  generic___ffs: 1.71x  real_world/reputed/.armtune/out/generic___ffs.s  real_world/reputed/.armtune/out/generic___ffs.patch
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- __sw_hweight32 with gemini-3.6-flash  (16:28)
+optimising __sw_hweight32 (linux_bits.c:33)
+  round 1: passed, 1.00x (proved)
+  round 2: passed, 1.00x (proved)
+  round 3: passed, 1.00x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+=== set break 300s
+=== set 3: musl_isdigit musl_toupper sqlite3VarintLen  (16:37)
+--- musl_isdigit with gemini-3.6-flash  (16:37)
+optimising musl_isdigit (musl_ctype.c:3)
+  round 1: passed, 1.00x (proved)
+  round 2: passed, 1.00x (proved)
+  round 3: passed, 0.99x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- musl_toupper with gemini-3.6-flash  (16:42)
+optimising musl_toupper (musl_ctype.c:7)
+  round 1: passed, 1.00x (proved)
+  round 2: passed, 1.00x (proved)
+  round 3: passed, 1.00x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 0 proposed (proved and faster than clang -O3)
+report: real_world/reputed/.armtune/report.md
+--- cooling 120s
+--- sqlite3VarintLen with gemini-3.6-flash  (16:45)
+optimising sqlite3VarintLen (sqlite_varint.c:7)
+  round 1: passed, 3.47x (proved)
+  round 2: passed, 3.42x (proved)
+
+11 function(s): 11 ready, 0 need input ranges, 0 skipped
+
+1 optimised, 1 proposed (proved and faster than clang -O3)
+  sqlite3VarintLen: 3.47x  real_world/reputed/.armtune/out/sqlite3VarintLen.s  real_world/reputed/.armtune/out/sqlite3VarintLen.patch
+report: real_world/reputed/.armtune/report.md
+=== all sets done (16:48)

@@ -1,0 +1,31 @@
+name: triangle_type
+category: branches
+description: "Triangle from side lengths: 0 invalid, 1 equilateral, 2 isosceles, 3 scalene."
+returns: int32
+args:
+  - name: a
+    type: int32
+    range: [-2147483648, 2147483647]
+  - name: b
+    type: int32
+    range: [-2147483648, 2147483647]
+  - name: c
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {a: 3, b: 3, c: 3}
+    expected: 1
+  - args: {a: 3, b: 3, c: 5}
+    expected: 2
+  - args: {a: 3, b: 4, c: 5}
+    expected: 3
+  - args: {a: 1, b: 2, c: 3}
+    expected: 0
+  - args: {a: 0, b: 1, c: 1}
+    expected: 0
+  - args: {a: -3, b: 4, c: 5}
+    expected: 0
+  - args: {a: 2147483647, b: 2147483647, c: 2147483647}
+    expected: 1
+  - args: {a: 2147483647, b: 2147483646, c: 1}
+    expected: 0

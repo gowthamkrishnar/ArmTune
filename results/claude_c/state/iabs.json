@@ -1,0 +1,34 @@
+{
+ "run_id": 16,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 0.9998933425769767,
+ "best_asm": "#include <stdint.h>\n\n/* clang's cmp + cneg is already minimal; same semantics, no signed overflow. */\nuint32_t iabs(int32_t x) {\n    uint32_t u = (uint32_t)x;\n    return x < 0 ? 0u - u : u;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "03b813b8f6b48f49934777b36645715d03026eba132b7c77fee43aada8973535",
+  "2": "03b813b8f6b48f49934777b36645715d03026eba132b7c77fee43aada8973535",
+  "3": "03b813b8f6b48f49934777b36645715d03026eba132b7c77fee43aada8973535"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 0.9998933425769767
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0001066688000426
+  }
+ ]
+}

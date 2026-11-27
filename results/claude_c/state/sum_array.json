@@ -1,0 +1,34 @@
+{
+ "run_id": 37,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.185592266898544,
+ "best_asm": "#include <stdint.h>\n#include <arm_neon.h>\n\n/* sadalp (vpadalq_s32) adds adjacent int32 pairs into int64 lanes and accumulates:\n   one instruction per four elements, where clang uses saddw + saddw2 (two).\n   The tail is one overlapping 4-block whose already-summed lanes are zeroed, so there is\n   no scalar loop for n >= 4. 256 * 2^31 fits easily in int64. */\nint64_t sum_array(const int32_t *a, int32_t n) {\n    if (n < 4) {\n        int64_t s = 0;\n        for (int32_t i = 0; i < n; i++)\n            s += a[i];\n        return s;\n    }\n    int64x2_t s0 = vdupq_n_s64(0), s1 = s0, s2 = s0, s3 = s0;\n    int32_t i = 0;\n    for (; i + 16 <= n; i += 16) {\n        s0 = vpadalq_s32(s0, vld1q_s32(a + i));\n        s1 = vpadalq_s32(s1, vld1q_s32(a + i + 4));\n        s2 = vpadalq_s32(s2, vld1q_s32(a + i + 8));\n        s3 = vpadalq_s32(s3, vld1q_s32(a + i + 12));\n    }\n    for (; i + 4 <= n; i += 4)\n        s0 = vpadalq_s32(s0, vld1q_s32(a + i));\n    if (i < n) {\n        static const int32_t idx[4] = {0, 1, 2, 3};\n        uint32x4_t keep = vcgeq_s32(vld1q_s32(idx), vdupq_n_s32(i - (n - 4)));\n        int32x4_t v = vandq_s32(vld1q_s32(a + n - 4), vreinterpretq_s32_u32(keep));\n        s1 = vpadalq_s32(s1, v);\n    }\n    return vaddvq_s64(vaddq_s64(vaddq_s64(s0, s1), vaddq_s64(s2, s3)));\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "f7b2061f96498cb494c86da6dd4997f9be9a5c39b4da5c2ee9a606a78004aadf",
+  "2": "f7b2061f96498cb494c86da6dd4997f9be9a5c39b4da5c2ee9a606a78004aadf",
+  "3": "f7b2061f96498cb494c86da6dd4997f9be9a5c39b4da5c2ee9a606a78004aadf"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.185592266898544
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.1933908471241652
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.1863599482932294
+  }
+ ]
+}

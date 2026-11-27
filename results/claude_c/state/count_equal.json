@@ -1,0 +1,41 @@
+{
+ "run_id": 7,
+ "round": 4,
+ "best_round": 2,
+ "best_speedup": 1.1023256107816668,
+ "best_asm": "#include <stdint.h>\n#include <arm_neon.h>\n\n/* NEON count of matching lanes (cmeq gives -1 per match; subtract to count).\n   16 per step, then whole 4-blocks, then one overlapping 4-block with its\n   already-counted lanes masked off. No scalar loop for n >= 4. */\nint32_t count_equal(const int32_t *a, int32_t n, int32_t x) {\n    if (n < 4) {\n        int32_t c = 0;\n        for (int32_t i = 0; i < n; i++)\n            c += a[i] == x;\n        return c;\n    }\n    int32x4_t vx = vdupq_n_s32(x);\n    uint32x4_t c0 = vdupq_n_u32(0), c1 = c0, c2 = c0, c3 = c0;\n    int32_t i = 0;\n    for (; i + 16 <= n; i += 16) {\n        c0 = vsubq_u32(c0, vceqq_s32(vld1q_s32(a + i), vx));\n        c1 = vsubq_u32(c1, vceqq_s32(vld1q_s32(a + i + 4), vx));\n        c2 = vsubq_u32(c2, vceqq_s32(vld1q_s32(a + i + 8), vx));\n        c3 = vsubq_u32(c3, vceqq_s32(vld1q_s32(a + i + 12), vx));\n    }\n    for (; i + 4 <= n; i += 4)\n        c1 = vsubq_u32(c1, vceqq_s32(vld1q_s32(a + i), vx));\n    if (i < n) {\n        static const int32_t idx[4] = {0, 1, 2, 3};\n        int32x4_t keep = vcgeq_s32(vld1q_s32(idx), vdupq_n_s32(i - (n - 4)));\n        c2 = vsubq_u32(c2, vandq_u32(vceqq_s32(vld1q_s32(a + n - 4), vx), vreinterpretq_u32_s32(keep)));\n    }\n    return (int32_t)vaddvq_u32(vaddq_u32(vaddq_u32(c0, c1), vaddq_u32(c2, c3)));\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "707b1da0442a2b16f27d13527cd8675dbc1885eab061549a798fda01bf7f4d8e",
+  "2": "12a3b198fcf68ba8b12e81006745c2da288bb0f0f2b0204ea9d275bc4ec17d72",
+  "3": "e10d99ceb454ea476465ba2fb34a57fd27aea8edfe1003e9662650c642ed14f5",
+  "4": "42457fb576d02bfdba9160a998880a31eb18c3c08093c382788911fc136d1245"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.0250348839571297
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.1023256107816668
+  },
+  {
+   "round": 3,
+   "status": "test_failed",
+   "verdict": "failed",
+   "speedup": null
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.03688673320347
+  }
+ ]
+}

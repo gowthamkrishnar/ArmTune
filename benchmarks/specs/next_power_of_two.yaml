@@ -1,0 +1,25 @@
+name: next_power_of_two
+category: bits
+description: "Smallest power of two >= x (1 for x <= 1), x <= 2^31."
+returns: uint32
+args:
+  - name: x
+    type: uint32
+    range: [0, 2147483648]
+tests:
+  - args: {x: 0}
+    expected: 1
+  - args: {x: 1}
+    expected: 1
+  - args: {x: 2}
+    expected: 2
+  - args: {x: 3}
+    expected: 4
+  - args: {x: 17}
+    expected: 32
+  - args: {x: 1024}
+    expected: 1024
+  - args: {x: 1025}
+    expected: 2048
+  - args: {x: 2147483648}
+    expected: 2147483648

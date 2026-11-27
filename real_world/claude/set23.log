@@ -1,0 +1,24 @@
+generic_fls: passed, verdict proved
+  8 tests and 10000 fuzzed inputs match; proved equal by Z3
+  z3: proved: equal to the original for every input in range (33 original path(s), 1 candidate path(s))
+  timing: 1.77x clang -O3 (0.696 vs 1.229 ns/call)
+generic___ffs: passed, verdict proved
+  8 tests and 10000 fuzzed inputs match; proved equal by Z3
+  z3: proved: equal to the original for every input in range (64 original path(s), 1 candidate path(s))
+  timing: 1.71x clang -O3 (0.722 vs 1.233 ns/call)
+__sw_hweight32: passed, verdict proved
+  8 tests and 10000 fuzzed inputs match; proved equal by Z3
+  z3: proved: equal to the original for every input in range (1 original path(s), 1 candidate path(s))
+  timing: 1.00x clang -O3 (0.718 vs 0.715 ns/call)
+musl_isdigit: passed, verdict proved
+  8 tests and 10000 fuzzed inputs match; proved equal by Z3
+  z3: proved: equal to the original for every input in range (1 original path(s), 1 candidate path(s))
+  timing: 1.00x clang -O3 (0.706 vs 0.708 ns/call)
+musl_toupper: passed, verdict proved
+  8 tests and 10000 fuzzed inputs match; proved equal by Z3
+  z3: proved: equal to the original for every input in range (2 original path(s), 1 candidate path(s))
+  timing: 1.00x clang -O3 (0.696 vs 0.696 ns/call)
+sqlite3VarintLen: passed, verdict proved
+  8 tests and 10000 fuzzed inputs match; proved equal by Z3
+  z3: proved: equal to the original for every input in range (10 original path(s), 1 candidate path(s))
+  timing: 3.45x clang -O3 (0.696 vs 2.404 ns/call)

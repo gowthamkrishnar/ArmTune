@@ -1,0 +1,21 @@
+name: iabs
+category: arithmetic
+description: "Absolute value as unsigned, defined for INT32_MIN."
+returns: uint32
+args:
+  - name: x
+    type: int32
+    range: [-2147483648, 2147483647]
+tests:
+  - args: {x: 0}
+    expected: 0
+  - args: {x: 5}
+    expected: 5
+  - args: {x: -5}
+    expected: 5
+  - args: {x: 2147483647}
+    expected: 2147483647
+  - args: {x: -2147483648}
+    expected: 2147483648
+  - args: {x: -1}
+    expected: 1

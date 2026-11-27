@@ -1,0 +1,34 @@
+{
+ "run_id": 27,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.5161619353791844,
+ "best_asm": "#include <stdint.h>\n#include <arm_neon.h>\n\n/* min is idempotent, so blocks may overlap: reading an element twice does not change\n   the result. Every size class is covered by a fixed set of (possibly overlapping)\n   loads, with no data-dependent loop below 16 elements. */\nint32_t min_array(const int32_t *a, int32_t n) {\n    if (n >= 16) {\n        int32x4_t m0 = vld1q_s32(a + n - 16), m1 = vld1q_s32(a + n - 12);\n        int32x4_t m2 = vld1q_s32(a + n - 8), m3 = vld1q_s32(a + n - 4);\n        int32x4_t m4 = m0, m5 = m1, m6 = m2, m7 = m3;   /* 8 independent min chains */\n        int32_t i = 0;\n        for (; i + 32 <= n; i += 32) {\n            m0 = vminq_s32(m0, vld1q_s32(a + i));\n            m1 = vminq_s32(m1, vld1q_s32(a + i + 4));\n            m2 = vminq_s32(m2, vld1q_s32(a + i + 8));\n            m3 = vminq_s32(m3, vld1q_s32(a + i + 12));\n            m4 = vminq_s32(m4, vld1q_s32(a + i + 16));\n            m5 = vminq_s32(m5, vld1q_s32(a + i + 20));\n            m6 = vminq_s32(m6, vld1q_s32(a + i + 24));\n            m7 = vminq_s32(m7, vld1q_s32(a + i + 28));\n        }\n        if (i + 16 <= n) {\n            m0 = vminq_s32(m0, vld1q_s32(a + i));\n            m1 = vminq_s32(m1, vld1q_s32(a + i + 4));\n            m2 = vminq_s32(m2, vld1q_s32(a + i + 8));\n            m3 = vminq_s32(m3, vld1q_s32(a + i + 12));\n        }\n        m0 = vminq_s32(vminq_s32(m0, m4), vminq_s32(m1, m5));\n        m2 = vminq_s32(vminq_s32(m2, m6), vminq_s32(m3, m7));\n        return vminvq_s32(vminq_s32(m0, m2));\n    }\n    if (n >= 8) {          /* a[0..7] and a[n-8..n-1] cover 8..15 elements */\n        int32x4_t m = vminq_s32(vminq_s32(vld1q_s32(a), vld1q_s32(a + 4)),\n                                vminq_s32(vld1q_s32(a + n - 8), vld1q_s32(a + n - 4)));\n        return vminvq_s32(m);\n    }\n    if (n >= 4)            /* a[0..3] and a[n-4..n-1] cover 4..7 elements */\n        return vminvq_s32(vminq_s32(vld1q_s32(a), vld1q_s32(a + n - 4)));\n    if (n <= 0)\n        return INT32_MAX;\n    /* 1..3 elements: a[0], a[n/2], a[n-1] are all of them */\n    int32_t x = a[0], y = a[n >> 1], z = a[n - 1];\n    int32_t m = x < y ? x : y;\n    return m < z ? m : z;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "d991025b83bfcf7e85dd399d1a3adf59c9eb91851a406dd965d1ccacb060b18b",
+  "2": "d991025b83bfcf7e85dd399d1a3adf59c9eb91851a406dd965d1ccacb060b18b",
+  "3": "d991025b83bfcf7e85dd399d1a3adf59c9eb91851a406dd965d1ccacb060b18b"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.5161619353791844
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.5056157823427267
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.5127370018543942
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "run_id": 2,
+ "round": 5,
+ "best_round": 3,
+ "best_speedup": 5.794113458937234,
+ "best_asm": "#include <stdint.h>\n#include <arm_neon.h>\n\n/* 64-bit mask with 4 bits per lane of 16 compare lanes (lane k -> bits 4k..4k+3). */\nstatic inline uint64_t mask16(uint32x4_t e0, uint32x4_t e1, uint32x4_t e2, uint32x4_t e3) {\n    uint16x8_t h0 = vcombine_u16(vmovn_u32(e0), vmovn_u32(e1));\n    uint16x8_t h1 = vcombine_u16(vmovn_u32(e2), vmovn_u32(e3));\n    uint8x16_t b = vcombine_u8(vmovn_u16(h0), vmovn_u16(h1));\n    return vget_lane_u64(vreinterpret_u64_u8(vshrn_n_u16(vreinterpretq_u16_u8(b), 4)), 0);\n}\n\n/* Two passes: maximum value with NEON, then the first index holding it.\n   Tails are handled with one overlapping vector block instead of a scalar loop. */\nint32_t argmax(const int32_t *a, int32_t n) {\n    if (n <= 0)\n        return -1;\n    if (n < 4) {\n        int32_t b = 0;\n        for (int32_t i = 1; i < n; i++)\n            if (a[i] > a[b])\n                b = i;\n        return b;\n    }\n    if (n >= 16) {\n        int32x4_t m0 = vld1q_s32(a + n - 16), m1 = vld1q_s32(a + n - 12);\n        int32x4_t m2 = vld1q_s32(a + n - 8), m3 = vld1q_s32(a + n - 4);\n        for (int32_t i = 0; i + 16 <= n; i += 16) {\n            m0 = vmaxq_s32(m0, vld1q_s32(a + i));\n            m1 = vmaxq_s32(m1, vld1q_s32(a + i + 4));\n            m2 = vmaxq_s32(m2, vld1q_s32(a + i + 8));\n            m3 = vmaxq_s32(m3, vld1q_s32(a + i + 12));\n        }\n        int32x4_t vm = vdupq_n_s32(vmaxvq_s32(vmaxq_s32(vmaxq_s32(m0, m1), vmaxq_s32(m2, m3))));\n        int32_t j = 0;\n        for (;;) {\n            if (j + 16 > n)\n                j = n - 16; /* earlier blocks hold no match, so the first match is in the last 16 */\n            uint64_t mk = mask16(vceqq_s32(vld1q_s32(a + j), vm), vceqq_s32(vld1q_s32(a + j + 4), vm),\n                                 vceqq_s32(vld1q_s32(a + j + 8), vm), vceqq_s32(vld1q_s32(a + j + 12), vm));\n            if (mk)\n                return j + (int32_t)(__builtin_ctzll(mk) >> 2);\n            j += 16;\n        }\n    }\n    int32x4_t vmx = vld1q_s32(a + n - 4);\n    for (int32_t i = 0; i + 4 <= n; i += 4)\n        vmx = vmaxq_s32(vmx, vld1q_s32(a + i));\n    int32_t m = vmaxvq_s32(vmx);\n    for (int32_t j = 0;; j++)\n        if (a[j] == m)\n            return j;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "78aab075553a883aefd28ad768721d138280fbb4cbe38d22947d4cef073a88dd",
+  "2": "e64ec503d21ee2338f5c0e13947f9af33f8c928fcdd0d1b64607f3809d7ce74a",
+  "3": "e3cf372915d810138cd10152bf4e47c3c0e3d97c3c657cb0294df337d4b492a0",
+  "4": "60ddff10045e3403a7c100768db169dd6ead66848efc54bc41baba224967a1ba",
+  "5": "e3cf372915d810138cd10152bf4e47c3c0e3d97c3c657cb0294df337d4b492a0"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 3.177165492296189
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 4.1053687171248345
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 5.794113458937234
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 5.587837886797265
+  },
+  {
+   "round": 5,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 5.794042304853501
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "run_id": 11,
+ "round": 4,
+ "best_round": 2,
+ "best_speedup": 1.000647889418723,
+ "best_asm": "#include <stdint.h>\n\n/* ceil(a / b) = (a + b - 1) / b, done in 64 bits so a + b - 1 cannot wrap:\n   add, subtract, one divide, nothing after it. */\nuint32_t div_round_up(uint32_t a, uint32_t b) {\n    return (uint32_t)(((uint64_t)a + b - 1) / b);\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "294b2a6d996e7ed09b44d98d8a4c05753daa86f6f60a7a682431308f7d602d41",
+  "2": "2201b8e48d5ffc184076b687ea42cbcce2f88aab1649d68024adf58d4e62daa9",
+  "3": "2201b8e48d5ffc184076b687ea42cbcce2f88aab1649d68024adf58d4e62daa9",
+  "4": "2201b8e48d5ffc184076b687ea42cbcce2f88aab1649d68024adf58d4e62daa9"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 0.8079489971836917
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.000647889418723
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 0.9998381325175485
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "tested-only",
+   "speedup": 1.0006687067678737
+  }
+ ]
+}

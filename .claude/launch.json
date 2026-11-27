@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": ["ARMTUNE_DASHBOARD_OPEN=1", ".venv/bin/uvicorn", "app.dashboard:app", "--port", "8080"],
+      "port": 8080
+    }
+  ]
+}

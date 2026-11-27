@@ -1,0 +1,14 @@
+--- a/sqlite_varint.c
++++ b/sqlite_varint.c
+@@ -4,9 +4,11 @@
+ typedef uint64_t u64;
+ 
+ /* Number of bytes the varint encoding of v takes. */
++#if !(defined(__APPLE__) && defined(__aarch64__) && defined(ARMTUNE_ASM))  /* armtune: sqlite3VarintLen is in .armtune/out/sqlite3VarintLen.s */
+ int sqlite3VarintLen(u64 v) {
+     int i;
+     for (i = 1; (v >>= 7) != 0; i++) {
+     }
+     return i;
+ }
++#endif

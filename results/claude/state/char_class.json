@@ -1,0 +1,41 @@
+{
+ "run_id": 9,
+ "round": 4,
+ "best_round": 2,
+ "best_speedup": 2.0240106012758408,
+ "best_asm": ".section\t__TEXT,__text,regular,pure_instructions\n\t.globl\t_char_class\n\t.p2align\t2\n_char_class:\n\tmov\tx9, #9728\n\tmovk\tx9, #1, lsl #32\n\tlsr\tx10, x9, x0\n\tand\tw10, w10, #1\n\tcmp\tw0, #32\n\tcsel\tw10, w10, wzr, ls\n\tlsl\tw10, w10, #2\n\tsub\tw8, w0, #97\n\tcmp\tw8, #26\n\tmov\tw11, #3\n\tcsel\tw10, w11, w10, lo\n\tsub\tw8, w0, #65\n\tcmp\tw8, #26\n\tmov\tw11, #2\n\tcsel\tw10, w11, w10, lo\n\tsub\tw8, w0, #48\n\tcmp\tw8, #10\n\tcsinc\tw0, w10, wzr, hs\n\tret\n.subsections_via_symbols\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "9052aa1c3328975410a2ffedc1886af609c9a6a217091c1d4267ee93a21a4551",
+  "2": "2ef09a7c257be78d6d53e256578123d73242bedd997054469f017e9cc1a1292a",
+  "3": "884fde46bfcfb63bceb01b8bda59bd9bea3bc5a287f01bb4db2a72a593e94335",
+  "4": "2ef09a7c257be78d6d53e256578123d73242bedd997054469f017e9cc1a1292a"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.6639112099532132
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 2.0240106012758408
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 2.0226016820166426
+  },
+  {
+   "round": 4,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 2.022248391863217
+  }
+ ]
+}

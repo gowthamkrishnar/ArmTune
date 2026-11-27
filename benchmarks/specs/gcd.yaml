@@ -1,0 +1,28 @@
+name: gcd
+category: loops
+description: Greatest common divisor by Euclid's algorithm.
+returns: uint32
+args:
+  - name: a
+    type: uint32
+    range: [0, 4294967295]
+  - name: b
+    type: uint32
+    range: [0, 4294967295]
+tests:
+  - args: {a: 0, b: 0}
+    expected: 0
+  - args: {a: 0, b: 7}
+    expected: 7
+  - args: {a: 7, b: 0}
+    expected: 7
+  - args: {a: 12, b: 18}
+    expected: 6
+  - args: {a: 17, b: 5}
+    expected: 1
+  - args: {a: 1071, b: 462}
+    expected: 21
+  - args: {a: 4294967295, b: 65535}
+    expected: 65535
+  - args: {a: 2147483648, b: 1048576}
+    expected: 1048576

@@ -1,0 +1,34 @@
+{
+ "run_id": 31,
+ "round": 3,
+ "best_round": 1,
+ "best_speedup": 1.0001066688000426,
+ "best_asm": "#include <stdint.h>\n\n/* Horner: x * (3x - 5) + 7. With |x| <= 10^6, 3x - 5 fits in int32 (no overflow), so the\n   product can be a 32x32->64 signed multiply-add (smaddl) and no sign extension of x\n   is needed. */\nint64_t poly_eval(int32_t x) {\n    int32_t t = 3 * x - 5;\n    return (int64_t)t * x + 7;\n}\n",
+ "no_gain": 2,
+ "done": true,
+ "hashes": {
+  "1": "edfaefb7a3882dbbfdb462a9e9255427e96153d4509aba5b967ecdc643893986",
+  "2": "edfaefb7a3882dbbfdb462a9e9255427e96153d4509aba5b967ecdc643893986",
+  "3": "edfaefb7a3882dbbfdb462a9e9255427e96153d4509aba5b967ecdc643893986"
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0001066688000426
+  },
+  {
+   "round": 2,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0001066688000426
+  },
+  {
+   "round": 3,
+   "status": "passed",
+   "verdict": "proved",
+   "speedup": 1.0
+  }
+ ]
+}

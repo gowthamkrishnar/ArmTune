@@ -1,0 +1,28 @@
+# Default experiment config.
+
+# Agent
+model: claude-opus-5-5   # or a "gemini-..." name, or "openai:<model>"; see armtune/llm.py
+target: asm              # what the model writes: asm, or c (a C rewrite compiled with clang -O3)
+max_rounds: 5
+patience: 2              # stop after this many rounds with no improvement
+min_gain: 0.02           # a round must beat the best by >2% (timing noise) to count
+effort: high             # Claude only: low | medium | high | xhigh | max
+max_tokens: 32000
+fallbacks: true          # Claude only: server-side refusal fallback; logged per attempt
+prices: {}               # USD per 1M tokens, e.g. {"gpt-x": [1.25, 10.0]}; Claude prices are built in
+
+# Verification
+fuzz_count: 10000
+fuzz_seed: 0
+timeout_seconds: 10      # per child process running candidate code
+smt: true                # also try a Z3 equivalence proof (integer args only); see armtune/verify/smt.py
+smt_timeout_seconds: 60  # per candidate; past this the verdict is "tested-only"
+
+# Timing
+timing_inputs: 1024      # fixed inputs baked into the timing harness (enough that branch patterns cannot be memorised)
+timing_repeats: 501      # max timing samples per library
+timing_max_seconds: 0.5  # per run: stop sampling after this long (at least 15 samples)
+timing_runs: 3           # separate harness processes; report the median of their medians
+
+clang: clang
+opt_levels: [O0, O2, O3]
