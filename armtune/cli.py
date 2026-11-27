@@ -1,4 +1,4 @@
-"""`armtune run`, `bench`, `verify`, `prove`, `recheck`, `report`, `scan`, `optimize`."""
+"""`armtune run`, `bench`, `verify`, `exhaust`, `prove`, `recheck`, `report`, `scan`, `optimize`."""
 
 from __future__ import annotations
 
@@ -55,6 +55,36 @@ def verify_cmd(name: str, candidate: str, config_path: str | None) -> int:
     check_host()
     cfg = load_config(config_path) if config_path else load_config()
     return 0 if _print_verify(load_spec(name), Path(candidate), cfg).passed else 1
+
+
+def exhaust_cmd(name: str, candidate: str, timeout: float, config_path: str | None) -> int:
+    """Verify a candidate as usual, then compare it with the original on every input in range."""
+    import shutil
+
+    from armtune.build import BUILD_DIR
+    from armtune.verify import reference_dylib
+    from armtune.verify.exhaustive import NotEligible, exhaustive_check
+
+    check_host()
+    cfg = load_config(config_path) if config_path else load_config()
+    spec = load_spec(name)
+    # Work on a copy, so nothing is written next to the candidate (a .c compiles to .O3.s beside it).
+    work = BUILD_DIR / "exhaustive"
+    work.mkdir(parents=True, exist_ok=True)
+    src = Path(candidate)
+    copy = work / f"{spec.name}_candidate{src.suffix}"
+    shutil.copyfile(src, copy)
+    r = _print_verify(spec, copy, cfg)
+    if not r.passed or r.candidate_dylib is None:
+        return 1
+    try:
+        ex = exhaustive_check(spec, reference_dylib(spec, cfg.clang), r.candidate_dylib, cfg.clang, timeout)
+    except NotEligible as e:
+        print(f"  exhaustive: not possible ({e})")
+        return 1
+    verdict = "proved (exhaustive)" if ex.passed else "FAILED"
+    print(f"  exhaustive: {verdict} in {ex.seconds:.0f}s: {ex.message}")
+    return 0 if ex.passed else 1
 
 
 def bench_timing(names: list[str], candidate: str | None, config_path: str | None, latency: bool = False) -> int:
@@ -358,6 +388,13 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("candidate")
     v.add_argument("--config")
 
+    ex = sub.add_parser("exhaust", help="verify a candidate, then compare it with the original on every input in "
+                                        "range (a complete proof when the input space is small)")
+    ex.add_argument("name")
+    ex.add_argument("candidate")
+    ex.add_argument("--timeout", type=float, default=3600, help="seconds per pass (default 3600)")
+    ex.add_argument("--config")
+
     r = sub.add_parser("run", help="run the agent on one function")
     r.add_argument("name")
     r.add_argument("--model", help="model to use (default from config), e.g. claude-opus-5-5 or openai:<model>")
@@ -397,6 +434,8 @@ def main(argv: list[str] | None = None) -> int:
         return bench_timing(args.names, args.candidate, args.config, args.latency)
     if args.cmd == "verify":
         return verify_cmd(args.name, args.candidate, args.config)
+    if args.cmd == "exhaust":
+        return exhaust_cmd(args.name, args.candidate, args.timeout, args.config)
     if args.cmd == "scan":
         return scan_cmd(args.path, args.config)
     if args.cmd == "optimize":

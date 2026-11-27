@@ -61,6 +61,31 @@ measurement artifact (probably code placement), not a real gain. Treat it as a t
 - Geometric mean of the speedups: C 2.48x, asm 2.10x. Without the two outliers
   (`fib_mod`, `collatz_steps`): C 1.86x, asm 1.78x.
 
+## Proved after the run by checking every input (2026-11-27)
+
+Z3 couldn't prove these (loops too long, or tables built at runtime), but each takes one
+number, so `armtune exhaust` compared the best C with the original on **every** input in the
+spec's range. That is a complete proof. Each candidate first passed the usual checks, then
+ran in a locked-down child process (time limit, CPU cap, empty environment, no file
+writes). Functions that build a table on the first call were checked twice, ascending and
+descending in fresh processes, and their table had to be identical after the first call and
+at the end of both passes.
+
+| Function | C-mode speedup | Inputs checked | Time | Table built at runtime |
+|---|---|---|---|---|
+| `fib_mod` | 8455x | 100,001 | 18s | yes (both orders) |
+| `collatz_steps` | 30.81x | 1,000,000 | 1s | yes (both orders) |
+| `isqrt` | 8.68x | 4,294,967,296 | 86s | no |
+| `sum_digits` | 3.33x | 4,294,967,296 | 142s | yes (both orders) |
+| `reverse_digits` | 2.77x | 4,294,967,296 | 147s | yes (both orders) |
+| `is_leap_year` | 1.45x | 4,294,967,296 | 9s | no |
+
+With these and `char_class` (string tables, below), 28 of 39 best C versions are now proved:
+21 by Z3 in the run, `char_class` by Z3 afterwards, and 6 by exhaustive checking. The ones
+still tested-only take two full 32-bit numbers (`pow_u32`, `gcd`, `div_round_up`: 2^64
+inputs, too many to enumerate) or arrays (`argmax`, `count_equal`, `is_sorted`, `max_array`,
+`max_subarray`, `min_array`, `sum_abs`, `sum_array`).
+
 ## What it shows
 
 1. **Where a better algorithm exists, C wins, often by a lot.** In these 7 functions the C
