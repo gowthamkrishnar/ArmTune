@@ -4,7 +4,6 @@
 #   make test     the harness tests (about a minute)
 #   make smoke    the end-to-end check alone: verify, prove and time a known-good candidate
 #   make report   regenerate every chart and table from results/armtune.db
-#   make demo     the Streamlit demo (installs streamlit on first use)
 #   make dashboard   the hosted dashboard, in Docker on this Mac (http://localhost:8080)
 #   make deploy      ship the dashboard and the latest results to Fly.io (see fly.toml)
 
@@ -12,7 +11,7 @@ PYTHON ?= python3
 VENV   := .venv
 BIN    := $(VENV)/bin
 
-.PHONY: setup host install env baselines smoke test report prove demo dashboard deploy clean
+.PHONY: setup host install env baselines smoke test report prove dashboard deploy clean
 
 setup: host install env baselines smoke
 	@echo ""
@@ -49,10 +48,6 @@ report: install
 
 prove: install
 	$(BIN)/armtune prove
-
-demo: install
-	@$(BIN)/python -c 'import streamlit' 2>/dev/null || $(BIN)/pip install --quiet -e '.[demo]'
-	$(BIN)/streamlit run app/demo.py
 
 dashboard:
 	docker build -t armtune-dashboard .

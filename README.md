@@ -36,7 +36,7 @@ agent, put a key in `.env` (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY` or `OPENAI_API
 `pip install -e '.[openai]'` for OpenAI models).
 
 Other targets: `make test` (harness tests, about a minute), `make smoke` (the end-to-end check),
-`make report`, `make prove`, `make demo`.
+`make report`, `make prove`, `make dashboard`.
 
 ## Optimise your own C code
 
@@ -122,11 +122,15 @@ locked. It sleeps when idle (`auto_stop_machines`), so it costs nothing between 
 
 ## Demo
 
-`make demo` starts a Streamlit app (installs Streamlit on first use) with three tabs:
-- **Run the agent:** pick a function, see its C and clang -O3 assembly, and watch the agent's rounds
-  with their verdicts and speedups.
-- **Check assembly:** paste your own `.s` and get the full check: tests, fuzzing, proof and timing.
-- **Results:** every logged run and the report charts.
+The demo runs from the command line and needs no API key. A correct candidate is proved; one that
+is wrong for a single input passes the tests and fuzzing, and Z3 catches it:
+
+```bash
+.venv/bin/armtune verify popcount tests/fixtures/popcount_correct.s
+.venv/bin/armtune verify popcount tests/fixtures/popcount_rare_bug.s
+```
+
+[DEMO.md](DEMO.md) has a two-minute script. `make dashboard` starts the web dashboard.
 
 ## Usage
 

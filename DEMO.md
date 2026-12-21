@@ -2,8 +2,7 @@
 
 One take per shot, screen recording at 1080p. Spoken lines are written to be said at a normal
 pace; times are targets. Before recording: plug in the Mac (timings are steadier), run
-`make setup` once, open a terminal with a large font, and start `make demo` in a second terminal
-so the app is already loaded.
+`make setup` once, and open a terminal with a large font in the project folder.
 
 ---
 
@@ -17,34 +16,49 @@ so the app is already loaded.
 
 ### Shot 2: the agent at work (0:15–0:45)
 
-**Screen:** the demo app, **Run the agent** tab. Pick `popcount`. The C and clang's -O3 loop
-are side by side. Click **Run the agent**.
+**Screen:** `results/examples/1_popcount.md`, with clang's -O3 loop and the agent's version side by
+side. Then the terminal:
+
+```bash
+.venv/bin/armtune run popcount
+```
 
 > "The model gets the C, clang's assembly and the calling convention. Each answer is
 > assembled, tested, fuzzed on ten thousand inputs, proved with Z3, then timed against clang."
 
-Wait for round 1 to finish; the status shows *verified (proved), 9.6x vs clang -O3*.
+Wait for round 1 to finish; it should be proved, at about 9.6x vs clang -O3.
 Zoom on the best assembly: `fmov`, `cnt`, `uaddlv`, `fmov`, `ret`.
 
 > "Round one: five instructions. It swapped clang's loop for the hardware's byte-count
 > instruction. Nine and a half times faster, and proved equal for all four billion inputs."
 
-*No API key at recording time? Use run 5 from the **Results** tab and the file
-`results/best/popcount.gemini-3.8-flash.run5.s` instead.*
+*No API key at recording time? Verify and time the saved result of run 5 instead:*
+
+```bash
+.venv/bin/armtune bench popcount --candidate results/best/popcount.gemini-3.8-flash.run5.s
+```
 
 ### Shot 3: why tests aren't enough (0:45–1:20)
 
-**Screen:** the **Check assembly** tab. Paste `tests/fixtures/popcount_rare_bug.s`. Point at
-the `0xdeadbeef` compare before clicking **Check it**.
+**Screen:** `tests/fixtures/popcount_rare_bug.s` in the editor. Point at the `0xdeadbeef` compare,
+then run in the terminal:
+
+```bash
+.venv/bin/armtune verify popcount tests/fixtures/popcount_rare_bug.s
+```
 
 > "Here's a version with a planted bug: it's wrong for exactly one input in four billion.
 > The fixed tests pass. Ten thousand random inputs pass."
 
-Result: *Failed the Z3 proof: popcount(x=3735928559): expected 24, got 0.*
+Result: *SMT FAILED (verdict: failed)*, *popcount(x=3735928559): expected 24, got 0 (input found by Z3)*.
 
 > "Z3 finds the input anyway, and we re-run it on the CPU to confirm before calling it wrong."
 
-Paste `tests/fixtures/popcount_abi_bug.s` and check it.
+Then the second bug:
+
+```bash
+.venv/bin/armtune verify popcount tests/fixtures/popcount_abi_bug.s
+```
 
 > "This one reads x0 instead of w0. Every test passes, because the harness happens to pass
 > zeros in the top half of the register. Apple's ABI says those bits are undefined, so the
@@ -76,6 +90,6 @@ Paste `tests/fixtures/popcount_abi_bug.s` and check it.
 **Checklist before you record**
 
 - `make smoke` prints *PASSED (verdict: proved)*.
-- The demo app's Results tab shows your runs.
+- The `armtune verify` and `armtune bench` commands above give the results shown.
 - `results/report/` exists (`make report`).
 - Notifications off; the terminal has no API keys on screen (never `cat .env`).
