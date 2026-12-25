@@ -1,19 +1,53 @@
 # ArmTune
 
-An LLM agent that tries to write ARM64 assembly faster than `clang -O3` for small C
-functions, and proves every attempt correct before trusting it. See [SPEC.md](SPEC.md) for the
+An LLM agent that tries to beat `clang -O3` on small C functions for Apple Silicon. The model
+writes either a C rewrite or ARM64 assembly. Every attempt is tested, fuzzed and, where possible,
+proved equal to the original before it counts. See [SPEC.md](SPEC.md) for the
 plan and [REPORT.md](REPORT.md) for the technical report.
 
 ## Results so far
 
-- **9.6× faster than clang -O3** on `popcount`, found by Gemini 3.8 Flash in its first round and
-  **proved** equal to the C for all 2³² inputs. clang keeps the C's bit-by-bit loop; the model
-  uses the NEON byte count.
+**39 benchmark functions, rewritten in C** (full table: [results/claude_c/RESULTS.md](results/claude_c/RESULTS.md)):
+
+| | Model writes C | Model writes assembly |
+|---|---|---|
+| Really faster than clang -O3 (by over 2%) | **24 of 39** | 24 of 39 |
+| Proved equal by Z3 during the run | 21 | 21 |
+| Proved now, with the later checks below | **28 of 39** | not re-checked |
+| Geometric mean speedup | 2.48× | 2.10× |
+| The same without `fib_mod` and `collatz_steps` | 1.86× | 1.78× |
+| Wrong answers, all caught by the checks | 1 of 139 rounds | 0 of 123 rounds |
+
+- **14 functions are both proved and really faster**, including `parity` (9.6×),
+  `next_power_of_two` (9.5×), `isqrt` (8.7×) and `clz32` (6.4×).
+- **The extreme cases are better algorithms**, not clever instructions: `fib_mod` (8455×) replaces
+  a loop of up to 100,000 steps with table lookups, and `collatz_steps` (31×) jumps at least 13 steps at once.
+- **28 proved** = 21 by Z3 in the run, `char_class` by Z3 after string tables were supported, and 6
+  by comparing every possible input (`armtune exhaust`). The other 11 passed the tests and fuzzing
+  only: 8 take arrays and 3 take two numbers.
+- **C wins where a better algorithm exists. Assembly wins on three array loops** (`sum_array`,
+  `sum_abs`, `count_equal`).
+
+**Other results**
+
+- **`popcount`: 9.6× faster**, found by Gemini 3.8 Flash in its first round and proved for all 2³²
+  inputs. clang keeps the C's bit-by-bit loop; the model uses the NEON byte count.
+- **Real code:** of 11 functions from SQLite, Linux, musl, xxHash and MurmurHash3, 3 are proved and
+  faster, the best `sqlite3VarintLen` at 3.47× ([real_world/RESULTS.md](real_world/RESULTS.md)).
 - **Z3 proves clang's own -O2/-O3 output equal to the original** for 26 of the 40 benchmark
   functions (52 of 80 proofs), including 16 of the 17 loop-free ones.
-- **The proof catches bugs testing misses.** Three candidates that pass every fixed test and
-  10,000 fuzzed inputs fail the proof: one wrong only for x = 0xdeadbeef, one reading undefined
-  argument-register bits, one clobbering a callee-saved register.
+- **The proof catches bugs testing misses.** Three hand-written candidates with planted bugs pass
+  every fixed test and 10,000 fuzzed inputs, and fail the proof: one wrong only for
+  x = 0xdeadbeef, one reading undefined argument-register bits, one clobbering a callee-saved register.
+
+**How to read these numbers**
+
+- **They are throughput:** independent calls that the core overlaps. When each call waits for the
+  one before, gains differ: `popcount` drops from 9.6× to about 1.6×.
+- **The model in the 39-function runs was a Claude Code session**, not an API model. Before the C run it
+  had already written assembly for all 39 functions ([protocol](results/claude_c/PROTOCOL.md)).
+- **`max3` is not counted as faster.** It measured 1.32× in the C run, but its code is the same as
+  clang's.
 - **Not yet measured:** the experiment sweep (does feedback help, how many rounds, which model).
   The runner and report are built; the sweep needs a paid API key. See [REPORT.md](REPORT.md),
   section 4.3.
@@ -35,7 +69,7 @@ fuzzed, proved and timed against clang -O3. No API key is needed for any of that
 agent, put a key in `.env` (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY` or `OPENAI_API_KEY`;
 `pip install -e '.[openai]'` for OpenAI models).
 
-Other targets: `make test` (harness tests, about a minute), `make smoke` (the end-to-end check),
+Other targets: `make test` (harness tests, about 5 minutes), `make smoke` (the end-to-end check),
 `make report`, `make prove`, `make dashboard`.
 
 ## Optimise your own C code
@@ -137,10 +171,12 @@ is wrong for a single input passes the tests and fuzzing, and Z3 catches it:
 ```bash
 .venv/bin/armtune run popcount                           # agent loop (up to 5 rounds), logged to results/armtune.db
 .venv/bin/armtune run popcount --single-shot             # one attempt, no feedback
+.venv/bin/armtune run popcount --target c                # the model writes C, compiled with clang -O3
 .venv/bin/armtune run gcd --model gemini:<model> --rounds 10
 .venv/bin/armtune bench --baseline                       # build -O0/-O2/-O3 baselines, run spec tests
 .venv/bin/armtune bench gcd popcount                     # time the baselines (median ns/call)
 .venv/bin/armtune verify max_array my_max.s              # assemble + fixed tests + 10,000 fuzzed inputs + Z3 proof
+.venv/bin/armtune exhaust isqrt results/claude_c/best/isqrt.c  # verify, then compare every possible input
 .venv/bin/armtune prove                                  # Z3: clang -O2/-O3 output vs the original (checks the lifter)
 .venv/bin/armtune recheck                                # re-check every logged tests-passed attempt; count false passes
 .venv/bin/armtune bench popcount --candidate my_pop.s    # verify, then time against clang -O3
@@ -215,6 +251,14 @@ function, proved ones first) as side-by-side clang -O3 vs agent assembly.
 4. **Z3 proof** (`armtune/verify/smt.py`): is the candidate equal to the original for *every*
    input in range? The verdict is **proved**, **tested-only** (no proof either way) or
    **failed**.
+5. **Every input** (optional, `armtune exhaust`, `armtune/verify/exhaustive.py`): when the inputs
+   can be counted, up to one full 32-bit argument (about 4.3 billion), compare them all in a
+   locked-down child process. If the candidate builds a table on its first call, it is checked in
+   both directions, and the table must be the same after the first call and at the end. That assumes
+   the table does not change and change back in between.
+
+A C rewrite (`--target c`) is linted and compiled with clang -O3 first. The checks then run on the
+compiled assembly.
 
 ### The proof
 
@@ -252,7 +296,8 @@ Z3 cannot bound within the budget (gcd, collatz), and queries that time out (`sm
 `(x · 0xcccccccd) >> 35`. The lifter turns that pattern back into `x / 10`, but only when the
 Granlund–Montgomery condition on the constants proves the two equal for every input, so the
 digit loops are proved. Signed division and the multiply-and-rotate divisibility test are not
-covered: `is_leap_year` (`y % 100`) was still unknown after 15 minutes.
+covered: `is_leap_year` (`y % 100`) was still unknown to Z3 after 15 minutes, though its best C
+rewrite has since been checked on every input.
 
 The lifter itself is tested against the CPU: every clang -O0/-O2/-O3 baseline of the 32
 integer-argument functions, plus a fixture of instructions clang does not emit here (bitfields,
